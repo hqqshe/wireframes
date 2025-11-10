@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色权限 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .permission-group {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .permission-group-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #303133;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .permission-item:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='02-admin-dashboard.html'" style="cursor: pointer;">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='03-admin-lead-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='04-admin-project-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='07-admin-dict-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='08-admin-dept-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🔐 角色权限管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 系统管理 <span>/</span> 角色权限</div>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="showAddRoleModal()">+ 新增角色</button>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>角色名称</th>
+                        <th>角色编码</th>
+                        <th>描述</th>
+                        <th>人员数量</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>👑 管理员(校长)</strong></td>
+                        <td><code>ADMIN</code></td>
+                        <td>系统最高权限,管理全部功能</td>
+                        <td><span class="tag tag-primary">3人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('管理员')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('管理员')">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>📞 电销</strong></td>
+                        <td><code>SALES</code></td>
+                        <td>提交名单,基础信息录入</td>
+                        <td><span class="tag tag-primary">25人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('电销')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('电销')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('电销')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>💼 咨询师</strong></td>
+                        <td><code>CONSULTANT</code></td>
+                        <td>跟进名单,提交审核</td>
+                        <td><span class="tag tag-primary">45人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('咨询师')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('咨询师')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('咨询师')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>✅ 审核人员</strong></td>
+                        <td><code>AUDITOR</code></td>
+                        <td>审核名单,审批操作</td>
+                        <td><span class="tag tag-primary">8人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('审核人员')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('审核人员')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('审核人员')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>👔 人事总监</strong></td>
+                        <td><code>HR_DIRECTOR</code></td>
+                        <td>全局人事管理,数据统计</td>
+                        <td><span class="tag tag-primary">5人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('人事总监')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('人事总监')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('人事总监')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🎯 部门经理</strong></td>
+                        <td><code>DEPT_MANAGER</code></td>
+                        <td>管理本部门名单和人员</td>
+                        <td><span class="tag tag-primary">12人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('部门经理')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('部门经理')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('部门经理')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>📊 部门人事</strong></td>
+                        <td><code>DEPT_HR</code></td>
+                        <td>本部门人事管理和统计</td>
+                        <td><span class="tag tag-primary">8人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('部门人事')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('部门人事')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('部门人事')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🌐 渠道</strong></td>
+                        <td><code>CHANNEL</code></td>
+                        <td>导入名单,邀请注册</td>
+                        <td><span class="tag tag-primary">15人</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showPermissionModal('渠道')">权限配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editRole('渠道')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDeleteRole('渠道')">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 新增/编辑角色弹窗 -->
+    <div id="roleModal" class="modal-overlay">
+        <div class="modal" style="min-width: 500px;">
+            <div class="modal-header">
+                <span id="roleModalTitle">📝 新增角色</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-item">
+                    <label class="form-label">角色名称 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入角色名称">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">角色编码 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入角色编码(英文大写+下划线)">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">角色描述</label>
+                    <textarea class="form-input" rows="3" placeholder="请输入角色描述"></textarea>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">排序</label>
+                    <input type="number" class="form-input" placeholder="数字越小越靠前" value="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">确定</button>
+                <button class="btn" onclick="closeModal('roleModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 权限配置弹窗 -->
+    <div id="permissionModal" class="modal-overlay">
+        <div class="modal" style="min-width: 800px; max-width: 900px;">
+            <div class="modal-header">
+                <span id="permissionModalTitle">🔐 权限配置 - 管理员</span>
+            </div>
+            <div class="modal-body" style="max-height: 600px; overflow-y: auto;">
+                
+                <!-- 名单管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="lead-all" onchange="toggleGroup('lead')">
+                        <span>📋 名单管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-view">
+                        <label for="lead-view">查看名单 (可设置范围: 全部/本部门/分配给自己)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-add">
+                        <label for="lead-add">新增名单</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-edit">
+                        <label for="lead-edit">编辑名单</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-delete">
+                        <label for="lead-delete">删除名单</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-import">
+                        <label for="lead-import">导入名单 (Excel导入)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-export">
+                        <label for="lead-export">导出名单 (Excel导出)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-assign">
+                        <label for="lead-assign">分配名单 (分配给咨询师/部门)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-follow">
+                        <label for="lead-follow">跟进名单 (添加跟进记录)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-transfer">
+                        <label for="lead-transfer">转移名单 (转移给其他咨询师)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="lead-perm" id="lead-invalid">
+                        <label for="lead-invalid">标记无效 (将名单标记为无效)</label>
+                    </div>
+                </div>
+
+                <!-- 审核管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="audit-all" onchange="toggleGroup('audit')">
+                        <span>✅ 审核管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="audit-perm" id="audit-view">
+                        <label for="audit-view">查看审核列表</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="audit-perm" id="audit-pass">
+                        <label for="audit-pass">审核通过 (加微信/到访/考试/占位费/学费)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="audit-perm" id="audit-reject">
+                        <label for="audit-reject">审核驳回</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="audit-perm" id="audit-refund">
+                        <label for="audit-refund">退费审核</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="audit-perm" id="audit-history">
+                        <label for="audit-history">查看审核记录</label>
+                    </div>
+                </div>
+
+                <!-- 人员管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="user-all" onchange="toggleGroup('user')">
+                        <span>👥 人员管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-view">
+                        <label for="user-view">查看人员 (可设置范围: 全部/本部门)</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-add">
+                        <label for="user-add">新增人员</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-edit">
+                        <label for="user-edit">编辑人员</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-disable">
+                        <label for="user-disable">停用/启用人员</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-delete">
+                        <label for="user-delete">删除人员</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-role">
+                        <label for="user-role">分配角色</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-dept">
+                        <label for="user-dept">设置部门</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="user-perm" id="user-pwd">
+                        <label for="user-pwd">重置密码</label>
+                    </div>
+                </div>
+
+                <!-- 部门管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="dept-all" onchange="toggleGroup('dept')">
+                        <span>🏢 部门管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dept-perm" id="dept-view">
+                        <label for="dept-view">查看部门</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dept-perm" id="dept-add">
+                        <label for="dept-add">新增部门</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dept-perm" id="dept-edit">
+                        <label for="dept-edit">编辑部门</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dept-perm" id="dept-delete">
+                        <label for="dept-delete">删除部门</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dept-perm" id="dept-leader">
+                        <label for="dept-leader">设置部门负责人</label>
+                    </div>
+                </div>
+
+                <!-- 项目管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="project-all" onchange="toggleGroup('project')">
+                        <span>🎯 项目管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="project-perm" id="project-view">
+                        <label for="project-view">查看项目</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="project-perm" id="project-add">
+                        <label for="project-add">新增项目</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="project-perm" id="project-edit">
+                        <label for="project-edit">编辑项目</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="project-perm" id="project-delete">
+                        <label for="project-delete">删除项目</label>
+                    </div>
+                </div>
+
+                <!-- 角色权限管理 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="role-all" onchange="toggleGroup('role')">
+                        <span>🔐 角色权限管理</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="role-perm" id="role-view">
+                        <label for="role-view">查看角色</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="role-perm" id="role-add">
+                        <label for="role-add">新增角色</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="role-perm" id="role-edit">
+                        <label for="role-edit">编辑角色</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="role-perm" id="role-delete">
+                        <label for="role-delete">删除角色</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="role-perm" id="role-permission">
+                        <label for="role-permission">配置角色权限</label>
+                    </div>
+                </div>
+
+                <!-- 字典管理权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="dict-all" onchange="toggleGroup('dict')">
+                        <span>📚 字典管理权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dict-perm" id="dict-view">
+                        <label for="dict-view">查看字典</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dict-perm" id="dict-add">
+                        <label for="dict-add">新增字典</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dict-perm" id="dict-edit">
+                        <label for="dict-edit">编辑字典</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="dict-perm" id="dict-delete">
+                        <label for="dict-delete">删除字典</label>
+                    </div>
+                </div>
+
+                <!-- 数据统计权限 -->
+                <div class="permission-group">
+                    <div class="permission-group-title">
+                        <input type="checkbox" id="report-all" onchange="toggleGroup('report')">
+                        <span>📊 数据统计权限</span>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-dashboard">
+                        <label for="report-dashboard">查看数据看板</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-consultant">
+                        <label for="report-consultant">咨询师业绩报表</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-sales">
+                        <label for="report-sales">电销业绩报表</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-channel">
+                        <label for="report-channel">渠道业绩报表</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-audit">
+                        <label for="report-audit">审核统计报表</label>
+                    </div>
+                    <div class="permission-item">
+                        <input type="checkbox" class="report-perm" id="report-export">
+                        <label for="report-export">导出报表</label>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">保存权限配置</button>
+                <button class="btn" onclick="closeModal('permissionModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function showAddRoleModal() {
+            document.getElementById('roleModalTitle').textContent = '📝 新增角色';
+            document.getElementById('roleModal').classList.add('active');
+        }
+
+        function editRole(name) {
+            document.getElementById('roleModalTitle').textContent = '✏️ 编辑角色 - ' + name;
+            document.getElementById('roleModal').classList.add('active');
+        }
+
+        function showPermissionModal(roleName) {
+            document.getElementById('permissionModalTitle').textContent = '🔐 权限配置 - ' + roleName;
+            document.getElementById('permissionModal').classList.add('active');
+        }
+
+        function confirmDeleteRole(name) {
+            if (confirm(`⚠️ 确定要删除角色"${name}"吗?\n\n删除后该角色下的所有用户将失去权限,需要重新分配角色!`)) {
+                alert('✅ 删除成功!');
+            }
+        }
+
+        function toggleGroup(groupName) {
+            const checkbox = document.getElementById(groupName + '-all');
+            const items = document.querySelectorAll('.' + groupName + '-perm');
+            items.forEach(item => {
+                item.checked = checkbox.checked;
+            });
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

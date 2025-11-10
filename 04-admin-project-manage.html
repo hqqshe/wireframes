@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .project-tree {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .project-level-1 {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 4px solid #409eff;
+        }
+        .project-level-2 {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 8px 0 8px 30px;
+            border-left: 3px solid #67c23a;
+        }
+        .project-level-3 {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0 5px 30px;
+            border-left: 2px solid #e6a23c;
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-name {
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .level-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            background: #ecf5ff;
+            color: #409eff;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='02-admin-dashboard.html'" style="cursor: pointer;">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='03-admin-lead-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='05-admin-role-permission.html'" style="cursor: pointer;">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='07-admin-dict-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='08-admin-dept-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🎯 项目管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 系统管理 <span>/</span> 项目管理</div>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="showAddModal('1', null)">+ 新增一级项目</button>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="project-tree">
+                
+                <!-- 初升高 (2级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            📘 初升高
+                            <span class="level-badge">2级联动</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAddModal('2', '初升高')">+ 添加学校</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('初升高')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('初升高')">删除</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 二级学校 -->
+                    <div class="project-level-2">
+                        <div class="project-header">
+                            <span style="font-size: 14px;">🏫 XX中学</span>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="showEditModal('XX中学')">编辑</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px; color: #f56c6c;" onclick="confirmDelete('XX中学')">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-level-2">
+                        <div class="project-header">
+                            <span style="font-size: 14px;">🏫 XXX中学</span>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="showEditModal('XXX中学')">编辑</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px; color: #f56c6c;" onclick="confirmDelete('XXX中学')">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-level-2">
+                        <div class="project-header">
+                            <span style="font-size: 14px;">🏫 XXXX中学</span>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="showEditModal('XXXX中学')">编辑</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px; color: #f56c6c;" onclick="confirmDelete('XXXX中学')">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 国际本科 (3级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            🌏 国际本科
+                            <span class="level-badge">3级联动</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAddModal('2', '国际本科')">+ 添加院校</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('国际本科')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('国际本科')">删除</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 重大 -->
+                    <div class="project-level-2">
+                        <div class="project-header">
+                            <span style="font-size: 14px; font-weight: bold;">🎓 重大</span>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="showAddModal('3', '重大')">+ 添加国家</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="showEditModal('重大')">编辑</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px; color: #f56c6c;" onclick="confirmDelete('重大')">删除</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 三级国家 -->
+                        <div class="project-level-3">
+                            <div class="project-header">
+                                <span style="font-size: 13px;">🌏 新西兰</span>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px;" onclick="showEditModal('新西兰')">编辑</button>
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px; color: #f56c6c;" onclick="confirmDelete('新西兰')">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-level-3">
+                            <div class="project-header">
+                                <span style="font-size: 13px;">🦘 澳洲</span>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px;" onclick="showEditModal('澳洲')">编辑</button>
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px; color: #f56c6c;" onclick="confirmDelete('澳洲')">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-level-3">
+                            <div class="project-header">
+                                <span style="font-size: 13px;">🇬🇧 英国</span>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px;" onclick="showEditModal('英国')">编辑</button>
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px; color: #f56c6c;" onclick="confirmDelete('英国')">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 科大 -->
+                    <div class="project-level-2">
+                        <div class="project-header">
+                            <span style="font-size: 14px; font-weight: bold;">🎓 科大</span>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="showAddModal('3', '科大')">+ 添加国家</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px;" onclick="showEditModal('科大')">编辑</button>
+                                <button class="btn" style="padding: 2px 8px; font-size: 11px; color: #f56c6c;" onclick="confirmDelete('科大')">删除</button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-level-3">
+                            <div class="project-header">
+                                <span style="font-size: 13px;">🗽 美国</span>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px;" onclick="showEditModal('美国')">编辑</button>
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px; color: #f56c6c;" onclick="confirmDelete('美国')">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-level-3">
+                            <div class="project-header">
+                                <span style="font-size: 13px;">🗾 日本</span>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px;" onclick="showEditModal('日本')">编辑</button>
+                                    <button class="btn" style="padding: 2px 6px; font-size: 10px; color: #f56c6c;" onclick="confirmDelete('日本')">删除</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 单招 (1级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            📚 单招
+                            <span class="level-badge">1级项目</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('单招')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('单招')">删除</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 志愿 (1级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            🎯 志愿
+                            <span class="level-badge">1级项目</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('志愿')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('志愿')">删除</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI 1V1培训 (1级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            🤖 AI 1V1培训
+                            <span class="level-badge">1级项目</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('AI 1V1培训')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('AI 1V1培训')">删除</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 多元升学 (1级) -->
+                <div class="project-level-1">
+                    <div class="project-header">
+                        <div class="project-name">
+                            🎓 多元升学
+                            <span class="level-badge">1级项目</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px;" onclick="showEditModal('多元升学')">编辑</button>
+                            <button class="btn" style="padding: 4px 10px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('多元升学')">删除</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑项目弹窗 -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal" style="min-width: 500px;">
+            <div class="modal-header">
+                <span id="modalTitle">📝 新增项目</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-item">
+                    <label class="form-label">项目名称 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" id="projectName" class="form-input" placeholder="请输入项目名称">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">项目级别</label>
+                    <select id="projectLevel" class="form-select">
+                        <option value="1">1级项目(无子级)</option>
+                        <option value="2">2级联动(如: 初升高 → 学校)</option>
+                        <option value="3">3级联动(如: 国际本科 → 院校 → 国家)</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">排序</label>
+                    <input type="number" class="form-input" placeholder="数字越小越靠前" value="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveProject()">确定</button>
+                <button class="btn" onclick="closeModal('projectModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function showAddModal(level, parentName) {
+            let title = '📝 新增';
+            if (level === '1') {
+                title += '一级项目';
+            } else if (level === '2') {
+                title += ` - ${parentName} 的下级`;
+            } else if (level === '3') {
+                title += ` - ${parentName} 的国家`;
+            }
+            
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function showEditModal(name) {
+            document.getElementById('modalTitle').textContent = '✏️ 编辑项目 - ' + name;
+            document.getElementById('projectName').value = name;
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function saveProject() {
+            const name = document.getElementById('projectName').value;
+            if (!name) {
+                alert('❌ 请输入项目名称!');
+                return;
+            }
+            alert('✅ 保存成功!');
+            closeModal('projectModal');
+        }
+
+        function confirmDelete(name) {
+            if (confirm(`⚠️ 确定要删除"${name}"吗?\n\n删除后将无法恢复,且该项目下的所有名单将失去项目归属!`)) {
+                alert('✅ 删除成功!');
+                // 实际项目中这里应该调用API删除
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

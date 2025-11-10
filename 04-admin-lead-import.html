@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导入名单 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📋</span>
+            <span>名单总览</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📥</span>
+            <span>导入名单</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">🎯</span>
+            <span>名单分配</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📥 导入名单</div>
+                <div class="breadcrumb">首页 <span>/</span> 名单管理 <span>/</span> 导入名单</div>
+            </div>
+        </div>
+
+        <!-- 导入方式选择 -->
+        <div class="content-card">
+            <div class="card-title">📋 选择导入方式</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="border: 2px dashed #409eff; border-radius: 8px; padding: 40px; text-align: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#ecf5ff'" onmouseout="this.style.background='white'">
+                    <div style="font-size: 64px; margin-bottom: 15px;">📝</div>
+                    <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">手动添加</div>
+                    <div style="color: #909399; font-size: 14px;">逐条填写名单信息</div>
+                    <button class="btn btn-primary" style="margin-top: 20px;">开始添加</button>
+                </div>
+                <div style="border: 2px dashed #67c23a; border-radius: 8px; padding: 40px; text-align: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#f0f9ff'" onmouseout="this.style.background='white'">
+                    <div style="font-size: 64px; margin-bottom: 15px;">📄</div>
+                    <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">Excel批量导入</div>
+                    <div style="color: #909399; font-size: 14px;">支持批量导入名单</div>
+                    <button class="btn btn-success" style="margin-top: 20px;">选择文件</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Excel导入区域 -->
+        <div class="content-card">
+            <div class="card-title">📄 Excel批量导入</div>
+            
+            <!-- 步骤1: 下载模板 -->
+            <div style="background: #f5f7fa; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+                <div style="font-weight: bold; margin-bottom: 10px;">📥 步骤1: 下载导入模板</div>
+                <div style="color: #606266; font-size: 14px; margin-bottom: 15px;">
+                    请先下载标准模板,按照模板格式填写名单数据
+                </div>
+                <button class="btn btn-primary">⬇️ 下载Excel模板</button>
+                <div style="margin-top: 10px; font-size: 12px; color: #909399;">
+                    💡 提示: 必填字段为姓名、电话;选填字段为性别、年级、分数、学校、区域
+                </div>
+            </div>
+
+            <!-- 步骤2: 上传文件 -->
+            <div style="background: #f5f7fa; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+                <div style="font-weight: bold; margin-bottom: 10px;">📤 步骤2: 上传Excel文件</div>
+                <div style="border: 2px dashed #dcdfe6; border-radius: 4px; padding: 60px 20px; text-align: center; background: white; cursor: pointer;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <div style="margin-bottom: 10px;">点击或拖拽文件到此区域上传</div>
+                    <div style="font-size: 12px; color: #909399;">支持.xlsx .xls格式,文件大小不超过10MB</div>
+                    <button class="btn btn-primary" style="margin-top: 15px;">选择文件</button>
+                </div>
+                <div style="margin-top: 15px; font-size: 14px;">
+                    <div style="color: #606266; margin-bottom: 5px;">已选择文件: <strong>学生名单_2025-11-10.xlsx</strong></div>
+                    <div style="color: #909399; font-size: 12px;">文件大小: 2.3MB | 共计 500 条数据</div>
+                </div>
+            </div>
+
+            <!-- 步骤3: 配置导入选项 -->
+            <div style="background: #f5f7fa; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+                <div style="font-weight: bold; margin-bottom: 15px;">⚙️ 步骤3: 配置导入选项</div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">项目分类 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select">
+                            <option>请选择项目</option>
+                            <option>初升高</option>
+                            <option>国际本科</option>
+                            <option>单招</option>
+                            <option>志愿</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">二级分类</label>
+                        <select class="form-select">
+                            <option>请先选择一级项目</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">三级分类</label>
+                        <select class="form-select">
+                            <option>请先选择二级分类</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">区域</label>
+                        <select class="form-select">
+                            <option>全部区域</option>
+                            <option>渝中区</option>
+                            <option>江北区</option>
+                            <option>南岸区</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">分配方式 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="assignType">
+                            <option>暂不分配(进入待分配池)</option>
+                            <option>直接分配到部门</option>
+                            <option>直接分配到咨询师</option>
+                            <option>直接分配到电销</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">选择分配对象</label>
+                        <select class="form-select">
+                            <option>请先选择分配方式</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤4: 确认导入 -->
+            <div style="display: flex; justify-content: center; gap: 15px; padding: 20px 0;">
+                <button class="btn btn-success" style="padding: 12px 40px; font-size: 16px;">✅ 开始导入</button>
+                <button class="btn" style="padding: 12px 40px; font-size: 16px;">🔄 重置</button>
+            </div>
+        </div>
+
+        <!-- 导入历史记录 -->
+        <div class="content-card">
+            <div class="card-title">📜 导入历史记录</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>导入时间</th>
+                        <th>导入人</th>
+                        <th>文件名</th>
+                        <th>导入数量</th>
+                        <th>成功数量</th>
+                        <th>失败数量</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025-11-10 14:30</td>
+                        <td>张校长</td>
+                        <td>学生名单_2025-11-10.xlsx</td>
+                        <td>500</td>
+                        <td>498</td>
+                        <td>2</td>
+                        <td><span class="tag tag-success">导入成功</span></td>
+                        <td><button class="btn" style="padding: 4px 8px; font-size: 12px;">查看详情</button></td>
+                    </tr>
+                    <tr>
+                        <td>2025-11-09 10:15</td>
+                        <td>李主任</td>
+                        <td>渠道名单_20251109.xlsx</td>
+                        <td>320</td>
+                        <td>320</td>
+                        <td>0</td>
+                        <td><span class="tag tag-success">导入成功</span></td>
+                        <td><button class="btn" style="padding: 4px 8px; font-size: 12px;">查看详情</button></td>
+                    </tr>
+                    <tr>
+                        <td>2025-11-08 16:45</td>
+                        <td>王经理</td>
+                        <td>国际本科名单.xlsx</td>
+                        <td>150</td>
+                        <td>145</td>
+                        <td>5</td>
+                        <td><span class="tag tag-warning">部分失败</span></td>
+                        <td><button class="btn" style="padding: 4px 8px; font-size: 12px;">查看详情</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

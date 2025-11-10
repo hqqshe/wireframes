@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的名单 - 咨询师</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,李老师</span>
+            <div class="user-avatar">李</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📋</span>
+            <span>我的名单</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">✅</span>
+            <span>已审核名单</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">🔄</span>
+            <span>已转移名单</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span>我的业绩</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📋 我的名单</div>
+                <div class="breadcrumb">首页 <span>/</span> 名单管理 <span>/</span> 我的名单</div>
+            </div>
+        </div>
+
+        <!-- 快捷筛选标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary">全部名单 (120)</button>
+                <button class="btn">今日待跟进 (15)</button>
+                <button class="btn">本周待跟进 (32)</button>
+                <button class="btn">逾期未跟进 (8)</button>
+                <button class="btn">未跟进 (28)</button>
+                <button class="btn">无需跟进 (12)</button>
+            </div>
+        </div>
+
+        <!-- 筛选条件 -->
+        <div class="content-card">
+            <div class="card-title">🔍 筛选条件</div>
+            <div class="form-row">
+                <div class="form-item">
+                    <label class="form-label">姓名/电话</label>
+                    <input type="text" class="form-input" placeholder="请输入姓名或电话">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">项目分类</label>
+                    <select class="form-select">
+                        <option>全部项目</option>
+                        <option>国际本科</option>
+                        <option>国际本科-重大</option>
+                        <option>国际本科-重大-新西兰</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分数段</label>
+                    <select class="form-select">
+                        <option>全部</option>
+                        <option>400-450</option>
+                        <option>450-500</option>
+                        <option>500以上</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">跟进状态</label>
+                    <select class="form-select">
+                        <option>全部</option>
+                        <option>未跟进</option>
+                        <option>已跟进</option>
+                        <option>无需跟进</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary">🔍 查询</button>
+                <button class="btn">🔄 重置</button>
+            </div>
+        </div>
+
+        <!-- 名单列表 -->
+        <div class="content-card">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span style="color: #909399; font-size: 14px;">共 <strong>120</strong> 条名单</span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn">📥 导出Excel</button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>电话</th>
+                        <th>分数段</th>
+                        <th>年级</th>
+                        <th>区域</th>
+                        <th>项目</th>
+                        <th>来源</th>
+                        <th>跟进状态</th>
+                        <th>下次跟进</th>
+                        <th>分配时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #fef0f0;">
+                        <td><strong>王晓明</strong></td>
+                        <td>138****1234</td>
+                        <td><span class="tag tag-success">450-500</span></td>
+                        <td>高三</td>
+                        <td>渝中区</td>
+                        <td>
+                            <span class="tag tag-primary" style="display: block; margin-bottom: 4px;">国际本科</span>
+                            <span class="tag tag-primary" style="display: block;">国际本科-重大-新西兰</span>
+                        </td>
+                        <td>张电销</td>
+                        <td><span class="tag tag-danger">逾期未跟进</span></td>
+                        <td style="color: #f56c6c;"><strong>2025-11-08</strong></td>
+                        <td>2025-11-05</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">📝 跟进</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看</button>
+                        </td>
+                    </tr>
+                    <tr style="background: #fff7e6;">
+                        <td><strong>李小红</strong></td>
+                        <td>139****5678</td>
+                        <td><span class="tag tag-warning">400-450</span></td>
+                        <td>高三</td>
+                        <td>江北区</td>
+                        <td>
+                            <span class="tag tag-primary">国际本科</span>
+                        </td>
+                        <td>王电销</td>
+                        <td><span class="tag tag-warning">今日待跟进</span></td>
+                        <td><strong>2025-11-10</strong></td>
+                        <td>2025-11-08</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">📝 跟进</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>张伟</strong></td>
+                        <td>137****9012</td>
+                        <td><span class="tag tag-success">500-550</span></td>
+                        <td>高三</td>
+                        <td>南岸区</td>
+                        <td>
+                            <span class="tag tag-primary">国际本科-科大-美国</span>
+                        </td>
+                        <td>渠道A</td>
+                        <td><span class="tag tag-success">已跟进</span></td>
+                        <td>2025-11-12</td>
+                        <td>2025-11-09</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">📝 跟进</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>刘芳</strong></td>
+                        <td>136****3456</td>
+                        <td><span class="tag tag-warning">380-420</span></td>
+                        <td>高三</td>
+                        <td>渝北区</td>
+                        <td>
+                            <span class="tag tag-primary">国际本科</span>
+                        </td>
+                        <td>赵电销</td>
+                        <td><span class="tag tag-info">未跟进</span></td>
+                        <td>-</td>
+                        <td>2025-11-10</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">📝 跟进</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>陈静</strong></td>
+                        <td>135****7890</td>
+                        <td><span class="tag tag-success">480-520</span></td>
+                        <td>高三</td>
+                        <td>沙坪坝区</td>
+                        <td>
+                            <span class="tag tag-primary">国际本科-重大</span>
+                        </td>
+                        <td>孙电销</td>
+                        <td><span class="tag tag-success">已跟进</span></td>
+                        <td>2025-11-15</td>
+                        <td>2025-11-09</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">📝 跟进</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <div class="page-item">首页</div>
+                <div class="page-item">上一页</div>
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item">下一页</div>
+                <div class="page-item">尾页</div>
+            </div>
+        </div>
+
+        <!-- 操作提示 -->
+        <div class="content-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div style="font-size: 48px;">💡</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 16px; margin-bottom: 5px;">工作提示</div>
+                    <ul style="margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                        <li>红色背景表示逾期未跟进,请优先处理</li>
+                        <li>黄色背景表示今日待跟进,请及时联系</li>
+                        <li>点击"跟进"按钮可快速记录跟进信息</li>
+                        <li>一个名单可以添加多个项目标签,帮助精准推荐</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

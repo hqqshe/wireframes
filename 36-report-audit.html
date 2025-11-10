@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>审核报表</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span><a href="32-report-overview.html" style="color:inherit;text-decoration:none;">统计报表</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="33-report-consultant.html" style="color:inherit;text-decoration:none;">咨询师业绩</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="34-report-sales.html" style="color:inherit;text-decoration:none;">电销报表</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="35-report-channel.html" style="color:inherit;text-decoration:none;">渠道报表</a></span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📈</span>
+            <span>审核报表</span>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📈 审核报表</div>
+                <div class="breadcrumb">首页 <span>/</span> 数据统计 <span>/</span> 审核报表</div>
+            </div>
+        </div>
+        <div class="stat-cards">
+            <div class="stat-card warning">
+                <div class="stat-label">⏳ 待审核</div>
+                <div class="stat-value">32</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 本月已审核</div>
+                <div class="stat-value">520</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">📊 通过率</div>
+                <div class="stat-value">92.5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⏱️ 平均审核时长</div>
+                <div class="stat-value">2.3h</div>
+            </div>
+        </div>
+        <div class="content-card">
+            <div class="card-title">审核目的分布</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>提交目的</th>
+                        <th>提交数</th>
+                        <th>通过数</th>
+                        <th>驳回数</th>
+                        <th>通过率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>✅ 加微信</strong></td>
+                        <td>180</td>
+                        <td>175</td>
+                        <td>5</td>
+                        <td><span class="tag tag-success">97.2%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>🏫 到访</strong></td>
+                        <td>120</td>
+                        <td>110</td>
+                        <td>10</td>
+                        <td><span class="tag tag-success">91.7%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>💰 占位费</strong></td>
+                        <td>85</td>
+                        <td>75</td>
+                        <td>10</td>
+                        <td><span class="tag tag-warning">88.2%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>💵 学费</strong></td>
+                        <td>65</td>
+                        <td>60</td>
+                        <td>5</td>
+                        <td><span class="tag tag-success">92.3%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

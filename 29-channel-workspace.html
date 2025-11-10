@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渠道工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,渠道A</span>
+            <div class="user-avatar">渠</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 渠道工作台 - 渠道A</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 渠道信息卡片 -->
+        <div class="content-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">渠道A</div>
+                    <div style="opacity: 0.9; font-size: 14px;">负责项目: 国际本科、单招</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">累计导入</div>
+                    <div style="font-size: 32px; font-weight: bold;">1,250</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据概览 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 我导入的名单</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-trend">本月新增 85</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 已分配咨询师</div>
+                <div class="stat-value">980</div>
+                <div class="stat-trend">分配率 78.4%</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">🎯 跟进中</div>
+                <div class="stat-value">650</div>
+                <div class="stat-trend">跟进率 66.3%</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">💰 已成交</div>
+                <div class="stat-value">180</div>
+                <div class="stat-trend up">↑ 转化率 18.4%</div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('leads')">
+                    📋 名单管理
+                </div>
+                <div class="tab-item" onclick="switchTab('links')">
+                    🔗 链接管理
+                </div>
+            </div>
+        </div>
+
+        <!-- 我的名单 Tab -->
+        <div id="leads-tab" class="tab-content active">
+            <div class="content-card">
+                <div class="card-title">🔍 筛选条件</div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">姓名/电话</label>
+                        <input type="text" class="form-input" placeholder="请输入姓名或电话">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">项目</label>
+                        <select class="form-select">
+                            <option>全部项目</option>
+                            <option>国际本科</option>
+                            <option>单招</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">分配状态</label>
+                        <select class="form-select">
+                            <option>全部状态</option>
+                            <option>待分配</option>
+                            <option>已分配</option>
+                        </select>
+                    </div>
+                    <div class="form-item" style="display: flex; align-items: flex-end; gap: 10px;">
+                        <button class="btn btn-primary">🔍 查询</button>
+                        <button class="btn">🔄 重置</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-title">📋 名单列表</div>
+                <div style="margin-bottom: 15px; text-align: right;">
+                    <button class="btn btn-success" onclick="showManualAddModal()">+ 新增名单</button>
+                    <button class="btn btn-primary" onclick="showExcelImportModal()">📥 导入名单</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>分数段</th>
+                            <th>项目</th>
+                            <th>咨询师</th>
+                            <th>跟进状态</th>
+                            <th>导入时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>王晓明</strong></td>
+                            <td>13812345678</td>
+                            <td><span class="tag tag-success">450-500</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>李老师</td>
+                            <td><span class="tag tag-success">已跟进</span></td>
+                            <td>2025-11-05 10:30</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelLeadDetail('王晓明', '13812345678')">查看</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>李小红</strong></td>
+                            <td>13987654321</td>
+                            <td><span class="tag tag-warning">400-450</span></td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>王老师</td>
+                            <td><span class="tag tag-info">未跟进</span></td>
+                            <td>2025-11-08 14:20</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelLeadDetail('李小红', '13987654321')">查看</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #fff7e6;">
+                            <td><strong>张伟</strong></td>
+                            <td>13765432109</td>
+                            <td><span class="tag tag-success">500-550</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>-</td>
+                            <td><span class="tag" style="background: #909399;">待分配</span></td>
+                            <td>2025-11-10 09:15</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelLeadDetail('张伟', '13765432109')">查看</button>
+                                <button class="btn btn-success" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelSubmitModal('张伟')">提交审核</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #f0f9ff;">
+                            <td><strong>王强</strong> <span class="tag" style="background: #409eff; font-size: 11px;">不需要跟进</span></td>
+                            <td>13456789012</td>
+                            <td><span class="tag tag-success">480-520</span></td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>-</td>
+                            <td><span class="tag tag-info">不需要跟进</span></td>
+                            <td>2025-11-11 11:20</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelLeadDetail('王强', '13456789012')">查看</button>
+                                <button class="btn btn-success" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelSubmitModal('王强')">提交审核</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #fff3e0;">
+                            <td><strong>陈静</strong> <span class="tag" style="background: #ff9800; font-size: 11px;">已转移</span></td>
+                            <td>13598765432</td>
+                            <td><span class="tag tag-success">480-520</span></td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>赵老师 → 新咨询师</td>
+                            <td><span class="tag tag-success">已跟进</span></td>
+                            <td>2025-11-02 16:40</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showChannelLeadDetail('陈静', '13598765432')">查看</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 重要提示 -->
+            <div class="content-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="font-size: 48px;">💡</div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 16px; margin-bottom: 8px;">查看权限说明</div>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                            <li>渠道可以查看自己导入的所有名单</li>
+                            <li>渠道可以查看分配的咨询师及其跟进记录(仅限渠道负责项目的咨询师)</li>
+                            <li>⚠️ 名单转移后,渠道将无法查看新咨询师的跟进记录(保护隐私)</li>
+                            <li>渠道可以查看所有审核情况(审核记录对渠道公开)</li>
+                            <li>导入/新增时选择"不需要跟进"的名单,渠道可以直接提交审核</li>
+                            <li>待分配的名单渠道也可以直接提交审核(无需咨询师跟进)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 链接管理 Tab -->
+        <div id="links-tab" class="tab-content">
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="card-title">🔗 链接历史列表</div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="showInviteLinkModal()">+ 邀请链接</button>
+                        <button class="btn btn-success" onclick="showFormLinkModal()">+ 报名链接</button>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>链接类型</th>
+                            <th>标题/项目</th>
+                            <th>链接</th>
+                            <th>生成时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-primary">邀请注册</span></td>
+                            <td>国际本科、单招</td>
+                            <td style="max-width: 300px; word-break: break-all; font-size: 12px; color: #606266;">
+                                https://crm.example.com/register?invite=ABC123&project=国际本科
+                            </td>
+                            <td>2025-11-10 14:30</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="copyLink('https://crm.example.com/register?invite=ABC123&project=国际本科')">复制</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showQRCode('https://crm.example.com/register?invite=ABC123&project=国际本科', '邀请注册')">二维码</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-success">报名链接</span></td>
+                            <td>重庆大学国际本科2025年招生报名表</td>
+                            <td style="max-width: 300px; word-break: break-all; font-size: 12px; color: #606266;">
+                                https://crm.example.com/form?id=XYZ789&type=渠道&uid=渠道AID&project=国际本科
+                            </td>
+                            <td>2025-11-09 10:20</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="copyLink('https://crm.example.com/form?id=XYZ789&type=渠道&uid=渠道AID&project=国际本科')">复制</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showQRCode('https://crm.example.com/form?id=XYZ789&type=渠道&uid=渠道AID&project=国际本科', '报名链接')">二维码</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-success">报名链接</span></td>
+                            <td>单招项目2025年春季招生</td>
+                            <td style="max-width: 300px; word-break: break-all; font-size: 12px; color: #606266;">
+                                https://crm.example.com/form?id=DEF456&type=渠道&uid=渠道AID&project=单招
+                            </td>
+                            <td>2025-11-08 16:45</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="copyLink('https://crm.example.com/form?id=DEF456&type=渠道&uid=渠道AID&project=单招')">复制</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showQRCode('https://crm.example.com/form?id=DEF456&type=渠道&uid=渠道AID&project=单招', '报名链接')">二维码</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 邀请链接弹窗 -->
+    <div id="inviteLinkModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>🔗 生成邀请注册链接</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📋 渠道负责的项目</div>
+                    <div style="display: flex; gap: 10px;">
+                        <span class="tag tag-primary">国际本科</span>
+                        <span class="tag tag-primary">单招</span>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">选择项目 <span style="color: #f56c6c;">*</span></label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <label><input type="checkbox" id="inviteProject1" checked> 国际本科</label>
+                        <label><input type="checkbox" id="inviteProject2"> 单招</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmGenerateInviteLink()">生成链接</button>
+                <button class="btn" onclick="closeModal('inviteLinkModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 报名链接弹窗 -->
+    <div id="formLinkModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>📝 生成报名链接</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #fff7e6; padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 3px solid #e6a23c;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #e6a23c;">💡 说明</div>
+                    <div style="color: #606266; font-size: 14px;">生成学生报名表单链接,学生填写后自动进入渠道的名单列表,并自动标记来源</div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">表单标题 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" id="formTitle" placeholder="例如:重庆大学国际本科2025年招生报名表">
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">关联项目 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select" id="formProject">
+                        <option value="">请选择项目</option>
+                        <option value="gjbk">国际本科</option>
+                        <option value="dz">单招</option>
+                    </select>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📋 表单字段配置</div>
+                    <div style="margin-bottom: 10px;">
+                        <div style="font-weight: bold; color: #409eff; margin-bottom: 8px;">固定字段(必填):</div>
+                        <div style="display: flex; gap: 15px;">
+                            <label><input type="checkbox" checked disabled> 姓名</label>
+                            <label><input type="checkbox" checked disabled> 手机号</label>
+                            <label><input type="checkbox" checked disabled> 身份证号</label>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-weight: bold; color: #606266; margin-bottom: 8px;">可选字段:</div>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <label><input type="checkbox" id="fieldGender"> 性别</label>
+                            <label><input type="checkbox" id="fieldGrade"> 年级</label>
+                            <label><input type="checkbox" id="fieldScore"> 分数</label>
+                            <label><input type="checkbox" id="fieldSchool"> 毕业学校</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmGenerateFormLink()">生成链接</button>
+                <button class="btn" onclick="closeModal('formLinkModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码显示弹窗 -->
+    <div id="qrcodeModal" class="modal-overlay">
+        <div class="modal" style="min-width: 500px;">
+            <div class="modal-header">
+                <span>📱 二维码 - <span id="qrcodeTitle"></span></span>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div style="padding: 30px; background: white; border-radius: 4px; border: 2px solid #e4e7ed; margin-bottom: 20px;">
+                    <div style="font-size: 200px; line-height: 1; margin-bottom: 15px;">📱</div>
+                    <div style="color: #409eff; font-weight: bold; margin-bottom: 5px;">二维码已生成</div>
+                    <div style="color: #909399; font-size: 13px;" id="qrcodeDesc"></div>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+                    <div style="font-size: 12px; color: #606266; word-break: break-all;" id="qrcodeLink"></div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn btn-primary" onclick="downloadQRCodeFromModal()">下载二维码</button>
+                    <button class="btn" onclick="copyLinkFromModal()">复制链接</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('qrcodeModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增名单弹窗 -->
+    <div id="manualAddModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>+ 新增名单</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📋 渠道负责的项目</div>
+                    <div style="display: flex; gap: 10px;">
+                        <span class="tag tag-primary">国际本科</span>
+                        <span class="tag tag-primary">单招</span>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">姓名 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入学生姓名">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">电话 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入手机号">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">项目 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select">
+                        <option value="">请选择项目</option>
+                        <option value="gjbk">国际本科</option>
+                        <option value="dz">单招</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分数段</label>
+                    <select class="form-select">
+                        <option value="">请选择分数段</option>
+                        <option>500以上</option>
+                        <option>450-500</option>
+                        <option>400-450</option>
+                        <option>350-400</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">区域</label>
+                    <select class="form-select">
+                        <option value="">请选择区域</option>
+                        <option>渝中区</option>
+                        <option>江北区</option>
+                        <option>南岸区</option>
+                    </select>
+                </div>
+
+                <div style="background: #fff7e6; padding: 15px; border-radius: 4px; margin-top: 20px;">
+                    <div class="form-item">
+                        <label class="form-label">是否需要跟进 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="needFollowup" onchange="updateFollowupOptions()">
+                            <option value="yes">需要跟进(进入待分配池)</option>
+                            <option value="no">不需要跟进(可直接提交审核)</option>
+                        </select>
+                    </div>
+                    <div id="noFollowupTip" style="display: none; margin-top: 10px; color: #e6a23c; font-size: 13px;">
+                        ⚠️ 选择"不需要跟进"后,该名单将可以直接提交审核,无需分配给咨询师。
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmManualAdd()">确认新增</button>
+                <button class="btn" onclick="closeModal('manualAddModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel导入弹窗 -->
+    <div id="excelImportModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>📥 Excel导入名单</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📋 渠道负责的项目</div>
+                    <div style="display: flex; gap: 10px;">
+                        <span class="tag tag-primary">国际本科</span>
+                        <span class="tag tag-primary">单招</span>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">下载模板</label>
+                    <div>
+                        <button class="btn">📥 下载Excel模板</button>
+                        <div style="color: #909399; font-size: 13px; margin-top: 5px;">必填字段:姓名、电话 | 选填:性别、年级、分数、学校、区域</div>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">上传文件 <span style="color: #f56c6c;">*</span></label>
+                    <div style="border: 2px dashed #e4e7ed; border-radius: 4px; padding: 40px; text-align: center; cursor: pointer;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                        <div style="color: #606266; margin-bottom: 5px;">点击上传或拖拽文件到此处</div>
+                        <div style="color: #909399; font-size: 13px;">支持 .xlsx, .xls 格式</div>
+                    </div>
+                </div>
+
+                <div style="background: #fff7e6; padding: 15px; border-radius: 4px;">
+                    <div class="form-item">
+                        <label class="form-label">是否需要跟进 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="importNeedFollowup" onchange="updateImportFollowupOptions()">
+                            <option value="yes">需要跟进(进入待分配池)</option>
+                            <option value="no">不需要跟进(可直接提交审核)</option>
+                        </select>
+                    </div>
+                    <div id="importNoFollowupTip" style="display: none; margin-top: 10px; color: #e6a23c; font-size: 13px;">
+                        ⚠️ 选择"不需要跟进"后,导入的所有名单将可以直接提交审核,无需分配给咨询师。
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-top: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">⚠️ 导入说明</div>
+                    <ul style="margin-left: 20px; line-height: 1.8; font-size: 13px; color: #606266;">
+                        <li>导入时会自动标记来源为您的渠道</li>
+                        <li>遇到重复号码会自动添加导入日志,不会提示</li>
+                        <li>根据"是否需要跟进"的选择,决定名单流向</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmExcelImport()">确认导入</button>
+                <button class="btn" onclick="closeModal('excelImportModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 名单详情弹窗 -->
+    <div id="channelLeadDetailModal" class="modal-overlay">
+        <div class="modal" style="min-width: 800px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <span>📋 名单详情 - <span id="channelLeadName"></span></span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📇 基础信息</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">姓名</div>
+                            <div style="font-weight: bold;" id="channelLeadNameDisplay"></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">电话</div>
+                            <div style="font-weight: bold;" id="channelLeadPhone"></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">项目</div>
+                            <div><span class="tag tag-primary">国际本科</span></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">分配状态</div>
+                            <div><span class="tag tag-success">已分配给李老师</span></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">导入时间</div>
+                            <div>2025-11-05 10:30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📝 跟进记录 (咨询师-李老师)</div>
+                    <div style="border-left: 3px solid #409eff; padding-left: 15px;">
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-10 15:30</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                电话沟通,学生对国际本科项目很有兴趣,家长支持,约定明天到访。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-success">有意向</span>
+                                <span style="color: #909399; font-size: 13px; margin-left: 10px;">下次跟进: 2025-11-12</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-09 10:15</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                首次联系,了解学生基本情况,发送了项目资料。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-info">待定</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f5f7fa; padding: 15px; border-radius: 4px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">✅ 审核记录</div>
+                    <div style="border-left: 3px solid #909399; padding-left: 15px;">
+                        <div>
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-12 09:30</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                提交目的"到访",审核通过。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-success">审核通过</span>
+                                <span style="color: #909399; font-size: 13px; margin-left: 10px;">审核人: 审核员A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('channelLeadDetailModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提交审核弹窗 -->
+    <div id="channelSubmitModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>✅ 提交审核 - <span id="submitLeadName"></span></span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #fff7e6; padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 3px solid #e6a23c;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #e6a23c;">💡 提示</div>
+                    <div style="color: #606266; font-size: 14px;">该名单为"不需要跟进"或"待分配"状态,渠道可以直接提交审核,无需咨询师跟进。</div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">提交目的 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select">
+                        <option value="">请选择提交目的</option>
+                        <option value="visit">到访</option>
+                        <option value="deposit">占位费</option>
+                        <option value="payment">缴费</option>
+                        <option value="wechat">加微信</option>
+                    </select>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">提交备注</label>
+                    <textarea class="form-input" rows="3" placeholder="请输入提交备注(选填)"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmChannelSubmit()">确认提交</button>
+                <button class="btn" onclick="closeModal('channelSubmitModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function showChannelLeadDetail(name, phone) {
+            document.getElementById('channelLeadName').textContent = name;
+            document.getElementById('channelLeadNameDisplay').textContent = name;
+            document.getElementById('channelLeadPhone').textContent = phone;
+            document.getElementById('channelLeadDetailModal').classList.add('active');
+        }
+
+        function showChannelSubmitModal(name) {
+            document.getElementById('submitLeadName').textContent = name;
+            document.getElementById('channelSubmitModal').classList.add('active');
+        }
+
+        function confirmChannelSubmit() {
+            alert('✅ 提交审核成功!');
+            closeModal('channelSubmitModal');
+        }
+
+        function showManualAddModal() {
+            document.getElementById('manualAddModal').classList.add('active');
+        }
+
+        function showExcelImportModal() {
+            document.getElementById('excelImportModal').classList.add('active');
+        }
+
+        function updateFollowupOptions() {
+            const needFollowup = document.getElementById('needFollowup').value;
+            const tip = document.getElementById('noFollowupTip');
+            tip.style.display = (needFollowup === 'no') ? 'block' : 'none';
+        }
+
+        function updateImportFollowupOptions() {
+            const needFollowup = document.getElementById('importNeedFollowup').value;
+            const tip = document.getElementById('importNoFollowupTip');
+            tip.style.display = (needFollowup === 'no') ? 'block' : 'none';
+        }
+
+        function confirmManualAdd() {
+            const needFollowup = document.getElementById('needFollowup').value;
+            if (!needFollowup) {
+                alert('❌ 请选择是否需要跟进!');
+                return;
+            }
+            alert('✅ 新增名单成功!');
+            closeModal('manualAddModal');
+        }
+
+        function confirmExcelImport() {
+            const needFollowup = document.getElementById('importNeedFollowup').value;
+            if (!needFollowup) {
+                alert('❌ 请选择是否需要跟进!');
+                return;
+            }
+            alert('✅ Excel导入成功!');
+            closeModal('excelImportModal');
+        }
+
+        let currentQRCodeLink = '';
+        let currentQRCodeType = '';
+
+        function showInviteLinkModal() {
+            document.getElementById('inviteLinkModal').classList.add('active');
+        }
+
+        function showFormLinkModal() {
+            document.getElementById('formLinkModal').classList.add('active');
+        }
+
+        function confirmGenerateInviteLink() {
+            const project1 = document.getElementById('inviteProject1').checked;
+            const project2 = document.getElementById('inviteProject2').checked;
+            
+            if (!project1 && !project2) {
+                alert('❌ 请至少选择一个项目!');
+                return;
+            }
+            
+            const projects = [];
+            if (project1) projects.push('国际本科');
+            if (project2) projects.push('单招');
+            
+            alert(`✅ 邀请链接已生成!\n项目: ${projects.join('、')}`);
+            closeModal('inviteLinkModal');
+            // 实际项目中这里应该刷新链接列表
+        }
+
+        function confirmGenerateFormLink() {
+            const title = document.getElementById('formTitle').value;
+            const project = document.getElementById('formProject').value;
+            
+            if (!title || !title.trim()) {
+                alert('❌ 请输入表单标题!');
+                return;
+            }
+            
+            if (!project) {
+                alert('❌ 请选择关联项目!');
+                return;
+            }
+            
+            alert(`✅ 报名链接已生成!\n标题: ${title}`);
+            closeModal('formLinkModal');
+            // 实际项目中这里应该刷新链接列表
+        }
+
+        function copyLink(link) {
+            const textarea = document.createElement('textarea');
+            textarea.value = link;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('✅ 链接已复制到剪贴板!');
+        }
+
+        function showQRCode(link, type) {
+            currentQRCodeLink = link;
+            currentQRCodeType = type;
+            document.getElementById('qrcodeTitle').textContent = type;
+            document.getElementById('qrcodeLink').textContent = link;
+            document.getElementById('qrcodeDesc').textContent = type === '邀请注册' ? '扫码注册为渠道' : '扫码填写报名表';
+            document.getElementById('qrcodeModal').classList.add('active');
+        }
+
+        function copyLinkFromModal() {
+            copyLink(currentQRCodeLink);
+        }
+
+        function downloadQRCodeFromModal() {
+            alert('✅ 二维码下载功能(实际项目中需要调用二维码生成API)');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+

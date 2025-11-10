@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电销工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张电销</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 电销工作台</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 今日提交对象设置 -->
+        <div class="content-card">
+            <div class="card-title">🎯 今日提交对象设置</div>
+            <div style="margin-bottom: 15px; padding: 12px; background: #f0f9ff; border-radius: 4px; border-left: 3px solid #409eff;">
+                <div style="font-size: 14px; color: #606266;">
+                    💡 请在开始工作前设置今日提交对象,当天提交的名单将默认提交给该咨询师
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-item">
+                    <label class="form-label">选择部门</label>
+                    <select class="form-select">
+                        <option>营销一部</option>
+                        <option>营销二部</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">选择项目</label>
+                    <select class="form-select">
+                        <option>国际本科</option>
+                        <option>初升高</option>
+                        <option>单招</option>
+                        <option>志愿</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">选择咨询师</label>
+                    <select class="form-select">
+                        <option>李老师 (国际本科)</option>
+                        <option>王老师 (国际本科)</option>
+                        <option>赵老师 (初升高)</option>
+                    </select>
+                </div>
+                <div class="form-item" style="display: flex; align-items: flex-end;">
+                    <button class="btn btn-success" style="width: 100%;">✅ 确认设置</button>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px; text-align: center;">
+                <div style="font-size: 14px; margin-bottom: 5px; color: #909399;">当前提交对象:</div>
+                <div style="font-size: 20px; font-weight: bold; color: #409eff;">营销一部 - 国际本科 - 李老师</div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 10px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('todo')">
+                    ⏳ 待跟进 (<span id="todoCount">8</span>)
+                </div>
+                <div class="tab-item" onclick="switchTab('followed')">
+                    ✅ 已跟进 (<span id="followedCount">15</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- 待跟进列表 -->
+        <div id="todoTab" class="tab-content active">
+            <div class="content-card">
+                <div class="card-title">⏳ 待跟进名单</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>分数段</th>
+                            <th>年级</th>
+                            <th>区域</th>
+                            <th>备注</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>王晓明</strong></td>
+                            <td>13812345678</td>
+                            <td>
+                                <select class="form-select" style="width: 120px; padding: 4px;">
+                                    <option>请选择</option>
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option>350-400</option>
+                                    <option selected>400-450</option>
+                                    <option>450-500</option>
+                                    <option>500以上</option>
+                                </select>
+                            </td>
+                            <td>高三</td>
+                            <td>渝中区</td>
+                            <td>
+                                <textarea class="form-input" rows="2" style="width: 200px; font-size: 12px;" placeholder="请输入备注信息"></textarea>
+                            </td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="submitLead(this)">📤 提交</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>李小红</strong></td>
+                            <td>13923456789</td>
+                            <td>
+                                <select class="form-select" style="width: 120px; padding: 4px;">
+                                    <option>请选择</option>
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option selected>350-400</option>
+                                    <option>400-450</option>
+                                    <option>450-500</option>
+                                    <option>500以上</option>
+                                </select>
+                            </td>
+                            <td>高三</td>
+                            <td>江北区</td>
+                            <td>
+                                <textarea class="form-input" rows="2" style="width: 200px; font-size: 12px;" placeholder="请输入备注信息"></textarea>
+                            </td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="submitLead(this)">📤 提交</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>张伟</strong></td>
+                            <td>13734567890</td>
+                            <td>
+                                <select class="form-select" style="width: 120px; padding: 4px;">
+                                    <option>请选择</option>
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option>350-400</option>
+                                    <option>400-450</option>
+                                    <option selected>450-500</option>
+                                    <option>500以上</option>
+                                </select>
+                            </td>
+                            <td>高三</td>
+                            <td>南岸区</td>
+                            <td>
+                                <textarea class="form-input" rows="2" style="width: 200px; font-size: 12px;" placeholder="请输入备注信息">学生对国际本科很感兴趣</textarea>
+                            </td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="submitLead(this)">📤 提交</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>赵敏</strong></td>
+                            <td>13645678901</td>
+                            <td>
+                                <select class="form-select" style="width: 120px; padding: 4px;">
+                                    <option selected>请选择</option>
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option>350-400</option>
+                                    <option>400-450</option>
+                                    <option>450-500</option>
+                                    <option>500以上</option>
+                                </select>
+                            </td>
+                            <td>高二</td>
+                            <td>渝北区</td>
+                            <td>
+                                <textarea class="form-input" rows="2" style="width: 200px; font-size: 12px;" placeholder="请输入备注信息"></textarea>
+                            </td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="submitLead(this)">📤 提交</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>钱多多</strong></td>
+                            <td>13556789012</td>
+                            <td>
+                                <select class="form-select" style="width: 120px; padding: 4px;">
+                                    <option>请选择</option>
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option>350-400</option>
+                                    <option>400-450</option>
+                                    <option>450-500</option>
+                                    <option selected>500以上</option>
+                                </select>
+                            </td>
+                            <td>高三</td>
+                            <td>九龙坡区</td>
+                            <td>
+                                <textarea class="form-input" rows="2" style="width: 200px; font-size: 12px;" placeholder="请输入备注信息">家长很关注,约定明天回访</textarea>
+                            </td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="submitLead(this)">📤 提交</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 已跟进列表 -->
+        <div id="followedTab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">✅ 已跟进名单</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>分数段</th>
+                            <th>年级</th>
+                            <th>提交时间</th>
+                            <th>提交给</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>孙小美</strong></td>
+                            <td>13467890123</td>
+                            <td><span class="tag tag-success">450-500</span></td>
+                            <td>高三</td>
+                            <td>2025-11-10 10:30</td>
+                            <td>李老师</td>
+                            <td style="max-width: 200px; font-size: 12px;">学生对新西兰留学很感兴趣</td>
+                        </tr>
+                        <tr>
+                            <td><strong>周杰伦</strong></td>
+                            <td>13378901234</td>
+                            <td><span class="tag tag-warning">400-450</span></td>
+                            <td>高三</td>
+                            <td>2025-11-10 09:45</td>
+                            <td>李老师</td>
+                            <td style="max-width: 200px; font-size: 12px;">家长要求本周内联系</td>
+                        </tr>
+                        <tr>
+                            <td><strong>吴彦祖</strong></td>
+                            <td>13289012345</td>
+                            <td><span class="tag tag-success">500以上</span></td>
+                            <td>高三</td>
+                            <td>2025-11-10 09:15</td>
+                            <td>李老师</td>
+                            <td style="max-width: 200px; font-size: 12px;">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>刘德华</strong></td>
+                            <td>13190123456</td>
+                            <td><span class="tag tag-primary">350-400</span></td>
+                            <td>高二</td>
+                            <td>2025-11-09 16:20</td>
+                            <td>王老师</td>
+                            <td style="max-width: 200px; font-size: 12px;">明年考虑国际本科</td>
+                        </tr>
+                        <tr>
+                            <td><strong>张学友</strong></td>
+                            <td>13601234567</td>
+                            <td><span class="tag tag-warning">400-450</span></td>
+                            <td>高三</td>
+                            <td>2025-11-09 15:50</td>
+                            <td>李老师</td>
+                            <td style="max-width: 200px; font-size: 12px;">家长要了解详细费用</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <div class="page-item">首页</div>
+                    <div class="page-item">上一页</div>
+                    <div class="page-item active">1</div>
+                    <div class="page-item">2</div>
+                    <div class="page-item">3</div>
+                    <div class="page-item">下一页</div>
+                    <div class="page-item">尾页</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 切换tab激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            // 切换内容显示
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if (tabName === 'todo') {
+                document.getElementById('todoTab').classList.add('active');
+            } else {
+                document.getElementById('followedTab').classList.add('active');
+            }
+        }
+
+        function submitLead(btn) {
+            const row = btn.closest('tr');
+            const name = row.cells[0].textContent.trim();
+            const score = row.querySelector('select').value;
+            const note = row.querySelector('textarea').value;
+            
+            if (score === '请选择') {
+                alert('❌ 请先选择分数段!');
+                return;
+            }
+            
+            if (confirm(`确认提交名单 "${name}" 吗?`)) {
+                // 提交成功
+                alert('✅ 提交成功!名单已发送给李老师');
+                
+                // 从待跟进中移除
+                row.remove();
+                
+                // 更新计数
+                const todoCount = document.getElementById('todoCount');
+                todoCount.textContent = parseInt(todoCount.textContent) - 1;
+                
+                const followedCount = document.getElementById('followedCount');
+                followedCount.textContent = parseInt(followedCount.textContent) + 1;
+            }
+        }
+    </script>
+</body>
+</html>

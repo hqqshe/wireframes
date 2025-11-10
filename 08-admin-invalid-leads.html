@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无效名单 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span><a href="02-admin-dashboard.html" style="color:inherit;text-decoration:none;">数据看板</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📋</span>
+            <span><a href="03-admin-lead-list.html" style="color:inherit;text-decoration:none;">名单总览</a></span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🚫</span>
+            <span>无效名单</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🚫 无效名单</div>
+                <div class="breadcrumb">首页 <span>/</span> 名单管理 <span>/</span> 无效名单</div>
+            </div>
+        </div>
+
+        <div class="stat-cards">
+            <div class="stat-card danger">
+                <div class="stat-label">🚫 无效名单总数</div>
+                <div class="stat-value">320</div>
+                <div class="stat-trend">占比 2.5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📵 空号</div>
+                <div class="stat-value">120</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📞 未接通</div>
+                <div class="stat-value">85</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🚫 拒接</div>
+                <div class="stat-value">65</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>电话</th>
+                        <th>无效原因</th>
+                        <th>标记人</th>
+                        <th>标记时间</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>王XX</strong></td>
+                        <td>138****1234</td>
+                        <td><span class="tag tag-danger">空号</span></td>
+                        <td>李老师</td>
+                        <td>2025-11-10 14:30</td>
+                    </tr>
+                    <tr>
+                        <td><strong>李XX</strong></td>
+                        <td>139****5678</td>
+                        <td><span class="tag tag-warning">未接通(多次)</span></td>
+                        <td>王老师</td>
+                        <td>2025-11-09 16:20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

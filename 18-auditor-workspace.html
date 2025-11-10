@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>审核工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,王审核</span>
+            <div class="user-avatar">王</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 审核工作台</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 工作概览 -->
+        <div class="stat-cards">
+            <div class="stat-card warning">
+                <div class="stat-label">⏰ 待审核</div>
+                <div class="stat-value">15</div>
+                <div class="stat-trend">今日新增 8</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 今日已审核</div>
+                <div class="stat-value">23</div>
+                <div class="stat-trend">通过 18 | 驳回 5</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-label">📊 本周审核</div>
+                <div class="stat-value">125</div>
+                <div class="stat-trend">通过率 88%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">💰 本月成交</div>
+                <div class="stat-value">38</div>
+                <div class="stat-trend up">↑ 较上月 +12</div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0; overflow-x: auto;">
+                <div class="tab-item active" onclick="switchTab('pending')">
+                    ⏰ 待审核 (<span id="pendingCount">15</span>)
+                </div>
+                <div class="tab-item" onclick="switchTab('passed')">
+                    ✅ 已通过 (<span id="passedCount">105</span>)
+                </div>
+                <div class="tab-item" onclick="switchTab('rejected')">
+                    ❌ 已驳回 (<span id="rejectedCount">20</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- 待审核列表 -->
+        <div id="pending-tab" class="tab-content active">
+            <!-- 筛选条件 -->
+            <div class="content-card">
+                <div class="card-title">🔍 筛选条件</div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">姓名/电话</label>
+                        <input type="text" class="form-input" placeholder="请输入姓名或电话">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">提交目的</label>
+                        <select class="form-select">
+                            <option>全部</option>
+                            <option>加微信</option>
+                            <option>到访</option>
+                            <option>考试</option>
+                            <option>占位费</option>
+                            <option>学费</option>
+                            <option>退费</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">提交日期</label>
+                        <input type="date" class="form-input">
+                    </div>
+                    <div class="form-item" style="display: flex; align-items: flex-end; gap: 10px;">
+                        <button class="btn btn-primary">🔍 查询</button>
+                        <button class="btn">🔄 重置</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>提交目的</th>
+                            <th>项目</th>
+                            <th>提交人</th>
+                            <th>提交时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>王晓明</strong></td>
+                            <td>138****1234</td>
+                            <td><span class="tag tag-info">加微信</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>咨询师-李老师</td>
+                            <td>2025-11-10 14:30</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAuditDetailModal('王晓明', 138****1234')">审核</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #fff3e0;">
+                            <td><strong>王晓明</strong> <span class="tag" style="background: #ff9800; font-size: 11px;">重复</span></td>
+                            <td>138****1234</td>
+                            <td><span class="tag tag-warning">到访</span></td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td>咨询师-王老师</td>
+                            <td>2025-11-10 16:20</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAuditDetailModal('王晓明', '138****1234')">审核</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>李小红</strong></td>
+                            <td>139****5678</td>
+                            <td><span class="tag tag-warning">到访</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>渠道-XX教育</td>
+                            <td>2025-11-10 10:15</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAuditDetailModal('李小红', '139****5678')">审核</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>张伟</strong></td>
+                            <td>137****7890</td>
+                            <td><span class="tag tag-primary">考试</span></td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>咨询师-赵老师</td>
+                            <td>2025-11-10 09:45</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="showAuditDetailModal('张伟', '137****7890')">审核</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 已通过列表 -->
+        <div id="passed-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">✅ 已通过列表</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>提交目的</th>
+                            <th>项目</th>
+                            <th>咨询师</th>
+                            <th>审核时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>孙小美</strong></td>
+                            <td>13467890123</td>
+                            <td><span class="tag tag-info">加微信</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>李老师</td>
+                            <td>2025-11-09 16:20</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 10px; font-size: 12px;">查看详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>周杰伦</strong></td>
+                            <td>13378901234</td>
+                            <td><span class="tag tag-warning">到访</span></td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td>王老师</td>
+                            <td>2025-11-08 14:15</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 10px; font-size: 12px;">查看详情</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 已驳回列表 -->
+        <div id="rejected-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">❌ 已驳回列表</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>提交目的</th>
+                            <th>项目</th>
+                            <th>咨询师</th>
+                            <th>驳回原因</th>
+                            <th>审核时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>吴彦祖</strong></td>
+                            <td>13289012345</td>
+                            <td><span class="tag tag-primary">考试</span></td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>李老师</td>
+                            <td>学生未到访,无法参加考试</td>
+                            <td>2025-11-08 10:30</td>
+                        </tr>
+                        <tr>
+                            <td><strong>刘德华</strong></td>
+                            <td>13190123456</td>
+                            <td><span class="tag tag-success">占位费</span></td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td>王老师</td>
+                            <td>家长未确认缴费意向</td>
+                            <td>2025-11-07 16:45</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 审核弹窗 -->
+    <div id="auditDetailModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span id="auditDetailModalTitle">✅ 审核 - 王晓明</span>
+            </div>
+            <div class="modal-body">
+                <!-- 提交信息 -->
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📋 提交信息</div>
+                    <div style="font-size: 14px; line-height: 1.8;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div><strong>姓名:</strong> 王晓明</div>
+                            <div><strong>电话:</strong> 13812345678</div>
+                            <div><strong>项目:</strong> <span class="tag tag-primary">国际本科</span></div>
+                            <div><strong>咨询师:</strong> 李老师</div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div><strong>提交目的:</strong> <span class="tag tag-info">加微信</span></div>
+                            <div style="margin-top: 8px;"><strong>提交时间:</strong> 2025-11-10 14:30</div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <strong>说明:</strong>
+                            <div style="background: white; padding: 10px; border-radius: 4px; margin-top: 5px;">
+                                学生对国际本科很感兴趣,希望加微信详细沟通留学方案和费用问题。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 审核操作 -->
+                <div style="background: #f5f7fa; padding: 15px; border-radius: 4px;">
+                    <div style="font-weight: bold; margin-bottom: 15px;">🔐 审核操作</div>
+                    <div class="form-item">
+                        <label class="form-label">审核结果 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="auditResult" onchange="handleResultChange()">
+                            <option value="">请选择审核结果</option>
+                            <option value="pass">✅ 通过</option>
+                            <option value="reject">❌ 驳回</option>
+                            <option value="invalid">🚫 失效</option>
+                        </select>
+                    </div>
+                    <div class="form-item" id="reasonField">
+                        <label class="form-label"><span id="reasonLabel">审核意见</span></label>
+                        <textarea class="form-input" id="auditReason" rows="3" placeholder="请输入审核意见..."></textarea>
+                    </div>
+                    <div id="invalidWarning" style="display: none; background: #fff3e0; padding: 12px; border-radius: 4px; margin-top: 10px; border-left: 3px solid #ff9800;">
+                        <div style="color: #e6a23c; font-weight: bold; margin-bottom: 5px;">⚠️ 失效说明</div>
+                        <div style="font-size: 13px; color: #606266;">
+                            标记为失效后,<strong>该提交人</strong>的名单将置灰,无法再进行操作或查看跟进。<br>
+                            <span style="color: #f56c6c;">注意:失效仅影响当前提交记录,不影响其他提交人对同一号码的名单。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="submitAudit()">提交审核</button>
+                <button class="btn" onclick="closeModal('auditDetailModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 切换tab激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            // 切换内容显示
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function showAuditDetailModal(name) {
+            document.getElementById('auditDetailModalTitle').textContent = '✅ 审核 - ' + name;
+            document.getElementById('auditDetailModal').classList.add('active');
+        }
+
+        function handleResultChange() {
+            const result = document.getElementById('auditResult').value;
+            const reasonLabel = document.getElementById('reasonLabel');
+            const reasonField = document.getElementById('auditReason');
+            const invalidWarning = document.getElementById('invalidWarning');
+            
+            if (result === 'pass') {
+                reasonLabel.textContent = '审核意见';
+                reasonField.placeholder = '请输入审核意见(选填)...';
+                invalidWarning.style.display = 'none';
+            } else if (result === 'reject') {
+                reasonLabel.textContent = '驳回原因';
+                reasonField.placeholder = '请输入驳回原因(必填)...';
+                invalidWarning.style.display = 'none';
+            } else if (result === 'invalid') {
+                reasonLabel.textContent = '失效原因';
+                reasonField.placeholder = '请输入失效原因(必填)...';
+                invalidWarning.style.display = 'block';
+            }
+        }
+
+        function submitAudit() {
+            const result = document.getElementById('auditResult').value;
+            const reason = document.getElementById('auditReason').value;
+            
+            if (!result) {
+                alert('❌ 请选择审核结果!');
+                return;
+            }
+            
+            // 驳回和失效必须填写原因
+            if ((result === 'reject' || result === 'invalid') && !reason.trim()) {
+                alert('❌ 请填写' + (result === 'reject' ? '驳回' : '失效') + '原因!');
+                return;
+            }
+            
+            if (result === 'pass') {
+                alert('✅ 审核通过!');
+            } else if (result === 'reject') {
+                alert('❌ 已驳回!');
+            } else if (result === 'invalid') {
+                if (confirm('⚠️ 确定将该提交记录标记为失效吗?\n\n标记后该提交人的名单将置灰,无法再操作。')) {
+                    alert('🚫 已标记为失效!');
+                } else {
+                    return;
+                }
+            }
+            
+            // 更新计数
+            const pendingCount = document.getElementById('pendingCount');
+            pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+            
+            closeModal('auditDetailModal');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

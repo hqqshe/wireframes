@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>转移名单 - 咨询师</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,李老师</span>
+            <div class="user-avatar">李</div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📋</span>
+            <span><a href="11-consultant-lead-list.html" style="color:inherit;text-decoration:none;">我的名单</a></span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🔄</span>
+            <span>转移名单</span>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🔄 转移名单</div>
+                <div class="breadcrumb">首页 <span>/</span> 我的名单 <span>/</span> 转移名单</div>
+            </div>
+        </div>
+        <div class="content-card">
+            <div class="card-title">选择接收咨询师</div>
+            <div class="form-item">
+                <label class="form-label">选择部门</label>
+                <select class="form-select">
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label class="form-label">选择项目</label>
+                <select class="form-select">
+                    <option>初升高</option>
+                    <option>单招</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label class="form-label">选择咨询师 <span style="color: #f56c6c;">*</span></label>
+                <select class="form-select">
+                    <option>王老师 (初升高专员)</option>
+                    <option>赵老师 (初升高专员)</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label class="form-label">转移原因 (选填)</label>
+                <textarea class="form-textarea" placeholder="请填写转移原因..."></textarea>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-success" style="padding: 12px 40px;">✅ 确认转移</button>
+                <button class="btn" style="padding: 12px 40px;">取消</button>
+            </div>
+        </div>
+    </div>
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

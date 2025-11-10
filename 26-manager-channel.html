@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渠道管理 - 部门经理</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张经理</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📋</span>
+            <span><a href="23-manager-lead-list.html" style="color:inherit;text-decoration:none;">本部门名单</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">🎯</span>
+            <span><a href="24-manager-assign.html" style="color:inherit;text-decoration:none;">名单分配</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">👥</span>
+            <span><a href="25-manager-staff.html" style="color:inherit;text-decoration:none;">人员管理</a></span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🔗</span>
+            <span>渠道管理</span>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🔗 渠道管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 渠道管理</div>
+            </div>
+        </div>
+        <div class="content-card">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button class="btn btn-primary">+ 添加渠道</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>渠道名称</th>
+                        <th>联系人</th>
+                        <th>联系电话</th>
+                        <th>负责项目</th>
+                        <th>导入名单数</th>
+                        <th>成交数</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>渠道A</strong></td>
+                        <td>张三</td>
+                        <td>138****1234</td>
+                        <td><span class="tag tag-primary">国际本科</span></td>
+                        <td>1,250</td>
+                        <td>180</td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td><button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

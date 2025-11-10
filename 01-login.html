@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 教育培训CRM系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: white;
+            width: 450px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        .login-icon {
+            font-size: 64px;
+            margin-bottom: 10px;
+        }
+        .login-title {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .login-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .login-body {
+            padding: 40px 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #606266;
+            font-weight: 500;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #909399;
+            font-size: 18px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .remember-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #606266;
+        }
+        .forgot-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .role-tips {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ebeef5;
+        }
+        .tips-title {
+            font-size: 14px;
+            color: #909399;
+            margin-bottom: 10px;
+        }
+        .role-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .role-tag {
+            padding: 4px 10px;
+            background: #f4f4f5;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #606266;
+        }
+        .back-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+        }
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-icon">🎓</div>
+            <div class="login-title">教育培训CRM系统</div>
+            <div class="login-subtitle">Education Training CRM System</div>
+        </div>
+        
+        <div class="login-body">
+            <form>
+                <div class="form-group">
+                    <label class="form-label">账号</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" class="form-input" placeholder="请输入账号/手机号" value="admin">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" class="form-input" placeholder="请输入密码" value="123456">
+                    </div>
+                </div>
+
+                <div class="remember-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span>记住密码</span>
+                    </label>
+                    <a href="#" class="forgot-link">忘记密码?</a>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">选择角色 <span style="color: #f56c6c;">*</span></label>
+                    <select id="roleSelect" class="form-input" style="padding-left: 12px;">
+                        <option value="">请选择登录角色</option>
+                        <option value="admin">管理员(校长)</option>
+                        <option value="sales">电销</option>
+                        <option value="consultant">咨询师</option>
+                        <option value="auditor">审核人员</option>
+                        <option value="hr">人事总监</option>
+                        <option value="manager">部门经理</option>
+                        <option value="dept-hr">部门人事</option>
+                        <option value="channel">渠道</option>
+                    </select>
+                </div>
+
+                <button type="button" class="login-btn" onclick="handleLogin()">登 录</button>
+
+                <div class="role-tips">
+                    <div class="tips-title">💡 系统支持角色:</div>
+                    <div class="role-tags">
+                        <span class="role-tag">管理员</span>
+                        <span class="role-tag">电销</span>
+                        <span class="role-tag">咨询师</span>
+                        <span class="role-tag">审核人员</span>
+                        <span class="role-tag">人事总监</span>
+                        <span class="role-tag">部门经理</span>
+                        <span class="role-tag">部门人事</span>
+                        <span class="role-tag">渠道</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 角色与页面映射
+        const rolePageMap = {
+            'admin': '02-admin-dashboard.html',        // 管理员 → 数据看板
+            'sales': '09-sales-workspace.html',        // 电销 → 工作台
+            'consultant': '11-consultant-lead-list.html', // 咨询师 → 我的名单
+            'auditor': '18-auditor-list.html',         // 审核人员 → 审核列表
+            'hr': '20-hr-dashboard.html',              // 人事总监 → 统计看板
+            'manager': '23-manager-lead-list.html',    // 部门经理 → 本部门名单
+            'dept-hr': '27-dept-hr-dashboard.html',    // 部门人事 → 本部门统计
+            'channel': '30-channel-lead-list.html'     // 渠道 → 我的名单
+        };
+
+        // 登录处理函数
+        function handleLogin() {
+            const username = document.querySelector('input[type="text"]').value;
+            const password = document.querySelector('input[type="password"]').value;
+            const role = document.getElementById('roleSelect').value;
+
+            // 验证输入
+            if (!username) {
+                alert('❌ 请输入账号!');
+                return;
+            }
+
+            if (!password || password === '••••••••') {
+                alert('❌ 请输入密码!');
+                return;
+            }
+
+            if (!role) {
+                alert('❌ 请选择登录角色!');
+                return;
+            }
+
+            // 简单的模拟登录验证
+            if (username.length < 3) {
+                alert('❌ 账号格式不正确!');
+                return;
+            }
+
+            // 显示登录中提示
+            const loginBtn = document.querySelector('.login-btn');
+            const originalText = loginBtn.textContent;
+            loginBtn.textContent = '登录中...';
+            loginBtn.disabled = true;
+
+            // 模拟网络请求延迟
+            setTimeout(() => {
+                // 登录成功,跳转到对应角色页面
+                const targetPage = rolePageMap[role];
+                
+                if (targetPage) {
+                    // 保存登录信息到localStorage(可选)
+                    localStorage.setItem('userRole', role);
+                    localStorage.setItem('username', username);
+                    // 跳转到对应页面
+                    window.location.href = targetPage;
+                } else {
+                    loginBtn.textContent = originalText;
+                    loginBtn.disabled = false;
+                }
+            }, 500);
+        }
+
+        // 支持回车键登录
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                handleLogin();
+            }
+        });
+
+        // 页面加载时检查是否已登录
+        window.onload = function() {
+            const savedRole = localStorage.getItem('userRole');
+            const savedUsername = localStorage.getItem('username');
+            
+            if (savedRole && savedUsername) {
+                // 自动填充用户名
+                document.querySelector('input[type="text"]').value = savedUsername;
+                // 自动选择角色
+                document.getElementById('roleSelect').value = savedRole;
+            }
+        };
+    </script>
+</body>
+</html>
+

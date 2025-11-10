@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部门管理 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='02-admin-dashboard.html'" style="cursor: pointer;">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='03-admin-lead-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='04-admin-project-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='05-admin-role-permission.html'" style="cursor: pointer;">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='07-admin-dict-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏢 部门管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 系统管理 <span>/</span> 部门管理</div>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="showAddDeptModal()">+ 新增部门</button>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>部门名称</th>
+                        <th>部门负责人</th>
+                        <th>联系电话</th>
+                        <th>人员数量</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>营销一部</strong>
+                            </div>
+                        </td>
+                        <td>张经理</td>
+                        <td>138****1234</td>
+                        <td><span class="tag tag-primary">45人</span></td>
+                        <td>2020-01-15</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('营销一部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('营销一部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('营销一部')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>营销二部</strong>
+                            </div>
+                        </td>
+                        <td>李经理</td>
+                        <td>139****5678</td>
+                        <td><span class="tag tag-primary">38人</span></td>
+                        <td>2020-03-20</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('营销二部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('营销二部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('营销二部')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>渠道部</strong>
+                            </div>
+                        </td>
+                        <td>王经理</td>
+                        <td>137****9012</td>
+                        <td><span class="tag tag-primary">25人</span></td>
+                        <td>2020-06-10</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('渠道部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('渠道部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('渠道部')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>行政部</strong>
+                            </div>
+                        </td>
+                        <td>赵主任</td>
+                        <td>136****3456</td>
+                        <td><span class="tag tag-primary">8人</span></td>
+                        <td>2020-01-15</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('行政部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('行政部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('行政部')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>市场部</strong>
+                            </div>
+                        </td>
+                        <td>钱经理</td>
+                        <td>135****7890</td>
+                        <td><span class="tag tag-primary">12人</span></td>
+                        <td>2021-02-20</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('市场部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('市场部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('市场部')">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 18px;">🏢</span>
+                                <strong>技术部</strong>
+                            </div>
+                        </td>
+                        <td>孙经理</td>
+                        <td>133****2345</td>
+                        <td><span class="tag tag-primary">10人</span></td>
+                        <td>2021-08-15</td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="editDept('技术部')">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="viewStaff('技术部')">查看人员</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px; color: #f56c6c;" onclick="confirmDelete('技术部')">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 新增/编辑部门弹窗 -->
+    <div id="deptModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span id="deptModalTitle">📝 新增部门</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">部门名称 <span style="color: #f56c6c;">*</span></label>
+                        <input type="text" class="form-input" placeholder="请输入部门名称">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">部门负责人 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select">
+                            <option>请选择负责人</option>
+                            <option>张经理</option>
+                            <option>李经理</option>
+                            <option>王经理</option>
+                            <option>赵主任</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">联系电话</label>
+                        <input type="text" class="form-input" placeholder="请输入联系电话">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">排序</label>
+                        <input type="number" class="form-input" placeholder="数字越小越靠前" value="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item" style="flex: 1;">
+                        <label class="form-label">部门描述</label>
+                        <textarea class="form-input" rows="3" placeholder="请输入部门描述"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">确定</button>
+                <button class="btn" onclick="closeModal('deptModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function showAddDeptModal() {
+            document.getElementById('deptModalTitle').textContent = '📝 新增部门';
+            document.getElementById('deptModal').classList.add('active');
+        }
+
+        function editDept(name) {
+            document.getElementById('deptModalTitle').textContent = '✏️ 编辑部门 - ' + name;
+            document.getElementById('deptModal').classList.add('active');
+        }
+
+        function viewStaff(deptName) {
+            alert('💡 查看 ' + deptName + ' 的人员列表');
+            // 实际应该跳转到人员管理页面并筛选该部门
+        }
+
+        function confirmDelete(name) {
+            if (confirm(`⚠️ 确定要删除部门"${name}"吗?\n\n删除后该部门下的所有人员将需要重新分配部门!`)) {
+                alert('✅ 删除成功!');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

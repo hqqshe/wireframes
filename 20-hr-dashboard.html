@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名单统计看板 - 人事总监</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,人事总监</span>
+            <div class="user-avatar">人</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">📊</span>
+            <span>名单统计</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">🎯</span>
+            <span>名单分配</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">👥</span>
+            <span>部门人事管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📊 名单统计看板</div>
+                <div class="breadcrumb">首页 <span>/</span> 名单统计看板</div>
+            </div>
+            <div>
+                <button class="btn btn-primary">🔄 刷新数据</button>
+            </div>
+        </div>
+
+        <!-- 重要提示 -->
+        <div class="content-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div style="font-size: 48px;">🔒</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 18px; margin-bottom: 8px;">隐私保护说明</div>
+                    <div style="font-size: 14px; line-height: 1.6; opacity: 0.95;">
+                        基于隐私保护原则,您仅能查看名单数量统计,无法查看学生姓名、电话等详细信息。<br>
+                        您的主要职责是根据统计数据进行合理的名单分配工作。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 总体统计 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 待分配名单</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-trend">需要尽快分配</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 已分配名单</div>
+                <div class="stat-value">3,680</div>
+                <div class="stat-trend">分配率 74.6%</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">📅 今日新增</div>
+                <div class="stat-value">120</div>
+                <div class="stat-trend">较昨日 +12</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📈 本周新增</div>
+                <div class="stat-value">580</div>
+                <div class="stat-trend">日均 116 条</div>
+            </div>
+        </div>
+
+        <!-- 按部门分布 -->
+        <div class="content-card">
+            <div class="card-title">🏢 名单分配统计 - 按部门分布</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>部门名称</th>
+                        <th>待分配</th>
+                        <th>已分配</th>
+                        <th>分配率</th>
+                        <th>今日新增</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>营销一部</strong></td>
+                        <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">320</span></td>
+                        <td>890</td>
+                        <td><span class="tag tag-success">73.6%</span></td>
+                        <td>+35</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 12px; font-size: 12px;">分配名单</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>营销二部</strong></td>
+                        <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">450</span></td>
+                        <td>1,200</td>
+                        <td><span class="tag tag-success">72.7%</span></td>
+                        <td>+52</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 12px; font-size: 12px;">分配名单</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>渠道部</strong></td>
+                        <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">480</span></td>
+                        <td>1,590</td>
+                        <td><span class="tag tag-warning">76.8%</span></td>
+                        <td>+33</td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 4px 12px; font-size: 12px;">分配名单</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 咨询师分配情况 -->
+        <div class="content-card">
+            <div class="card-title">👥 咨询师分配情况统计</div>
+            <div style="margin-bottom: 15px;">
+                <select class="form-select" style="width: 200px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                    <option>渠道部</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>咨询师</th>
+                        <th>所属部门</th>
+                        <th>负责项目</th>
+                        <th>已分配数量</th>
+                        <th>本周新增</th>
+                        <th>负载率</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>李老师</strong></td>
+                        <td>营销一部</td>
+                        <td><span class="tag tag-primary">国际本科</span></td>
+                        <td>120</td>
+                        <td>+18</td>
+                        <td><span class="tag tag-success">75%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>王老师</strong></td>
+                        <td>营销二部</td>
+                        <td><span class="tag tag-primary">初升高</span></td>
+                        <td>150</td>
+                        <td>+22</td>
+                        <td><span class="tag tag-danger">93%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;" disabled>负载较高</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>赵老师</strong></td>
+                        <td>营销一部</td>
+                        <td><span class="tag tag-primary">单招</span></td>
+                        <td>95</td>
+                        <td>+12</td>
+                        <td><span class="tag tag-success">59%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>孙老师</strong></td>
+                        <td>营销二部</td>
+                        <td><span class="tag tag-primary">志愿</span></td>
+                        <td>88</td>
+                        <td>+15</td>
+                        <td><span class="tag tag-warning">68%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 电销分配情况 -->
+        <div class="content-card">
+            <div class="card-title">📞 电销分配情况统计</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>电销</th>
+                        <th>所属部门</th>
+                        <th>已分配数量</th>
+                        <th>本周新增</th>
+                        <th>今日提交</th>
+                        <th>提交率</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>张电销</strong></td>
+                        <td>营销一部</td>
+                        <td>65</td>
+                        <td>+10</td>
+                        <td>18</td>
+                        <td><span class="tag tag-success">90%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>王电销</strong></td>
+                        <td>营销二部</td>
+                        <td>52</td>
+                        <td>+8</td>
+                        <td>15</td>
+                        <td><span class="tag tag-success">88%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>赵电销</strong></td>
+                        <td>营销一部</td>
+                        <td>48</td>
+                        <td>+7</td>
+                        <td>12</td>
+                        <td><span class="tag tag-warning">75%</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 12px; font-size: 12px;">继续分配</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 趋势图 -->
+        <div class="content-card">
+            <div class="card-title">📈 分配趋势 (最近7天)</div>
+            <div style="height: 300px; background: #f5f7fa; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; color: #909399;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                    <div style="font-size: 16px; margin-bottom: 5px;">折线图: 每日待分配与已分配数量变化</div>
+                    <div style="font-size: 12px;">横轴:日期 | 纵轴:数量</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

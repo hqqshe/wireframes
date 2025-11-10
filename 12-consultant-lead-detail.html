@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名单详情 - 咨询师</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,李老师</span>
+            <div class="user-avatar">李</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='11-consultant-workspace.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📄 名单详情 - 王晓明</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台 <span>/</span> 名单详情</div>
+            </div>
+            <div>
+                <button class="btn" onclick="window.location.href='11-consultant-workspace.html'">← 返回列表</button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+            <!-- 左侧:基础信息和跟进历史 -->
+            <div>
+                <!-- 基础信息 -->
+                <div class="content-card">
+                    <div class="card-title">
+                        👤 基础信息
+                        <button class="btn btn-primary" style="float: right; padding: 6px 12px; font-size: 13px;" onclick="toggleEdit()">
+                            <span id="editBtnText">✏️ 编辑</span>
+                        </button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px;">
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">姓名</div>
+                            <div style="font-size: 16px; font-weight: bold;">王晓明</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">电话</div>
+                            <div style="font-size: 16px; font-weight: bold;">13812345678</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">性别</div>
+                            <div>男</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">年级</div>
+                            <div>高三</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">
+                                分数段 
+                                <span style="color: #409eff; font-size: 12px;">(可修改)</span>
+                            </div>
+                            <div id="scoreView">
+                                <span class="tag tag-success">450-500</span>
+                            </div>
+                            <div id="scoreEdit" style="display: none;">
+                                <select class="form-select" style="width: 150px; padding: 6px;">
+                                    <option>300以下</option>
+                                    <option>300-350</option>
+                                    <option>350-400</option>
+                                    <option>400-450</option>
+                                    <option selected>450-500</option>
+                                    <option>500以上</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">
+                                区域
+                                <span style="color: #409eff; font-size: 12px;">(可修改)</span>
+                            </div>
+                            <div id="areaView">渝中区</div>
+                            <div id="areaEdit" style="display: none;">
+                                <select class="form-select" style="width: 150px; padding: 6px;">
+                                    <option selected>渝中区</option>
+                                    <option>江北区</option>
+                                    <option>南岸区</option>
+                                    <option>渝北区</option>
+                                    <option>九龙坡区</option>
+                                    <option>沙坪坝区</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">学校</div>
+                            <div>重庆一中</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">来源</div>
+                            <div>张电销</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">分配时间</div>
+                            <div>2025-11-05 10:30</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">跟进状态</div>
+                            <div><span class="tag tag-success">已跟进</span></div>
+                        </div>
+                    </div>
+                    <div id="saveButtons" style="margin-top: 20px; text-align: right; display: none;">
+                        <button class="btn btn-primary" onclick="saveChanges()">保存修改</button>
+                        <button class="btn" onclick="cancelEdit()">取消</button>
+                    </div>
+                </div>
+
+                <!-- 项目管理 -->
+                <div class="content-card">
+                    <div class="card-title">🎯 项目管理</div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="color: #909399; font-size: 14px; margin-bottom: 10px;">当前项目标签:</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <div style="display: flex; align-items: center; gap: 8px; background: #ecf5ff; padding: 8px 12px; border-radius: 4px;">
+                                <span class="tag tag-primary">国际本科</span>
+                                <span style="font-size: 12px; color: #909399;">(电销添加,不可修改)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; background: #f0f9ff; padding: 8px 12px; border-radius: 4px;">
+                                <span class="tag tag-primary">国际本科-重大-新西兰</span>
+                                <button class="btn" style="padding: 2px 8px; font-size: 12px;">修改</button>
+                                <button class="btn btn-danger" style="padding: 2px 8px; font-size: 12px;">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary">+ 添加项目</button>
+                    </div>
+                    <div style="margin-top: 15px; padding: 12px; background: #f0f9ff; border-radius: 4px; font-size: 12px; color: #606266;">
+                        💡 提示: 电销添加的项目不可修改,您添加的项目可以自由修改或删除
+                    </div>
+                </div>
+
+                <!-- 跟进历史 -->
+                <div class="content-card">
+                    <div class="card-title">📝 跟进历史 (仅显示本人跟进记录)</div>
+                    
+                    <!-- 跟进记录1 -->
+                    <div style="border-left: 3px solid #409eff; padding-left: 20px; margin-bottom: 25px; position: relative;">
+                        <div style="position: absolute; left: -8px; top: 0; width: 12px; height: 12px; background: #409eff; border-radius: 50%;"></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <div style="font-weight: bold;">李老师 (国际本科)</div>
+                            <div style="color: #909399; font-size: 14px;">2025-11-10 14:30</div>
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <span class="tag tag-success">跟进结果: 有意向</span>
+                        </div>
+                        <div style="background: #f5f7fa; padding: 12px; border-radius: 4px; line-height: 1.6; margin-bottom: 8px;">
+                            学生对新西兰留学非常感兴趣,家长也比较支持。详细介绍了重庆大学国际本科项目的优势和新西兰留学的特点。学生表示周五下午有时间,约定到校区详细了解。
+                        </div>
+                        <div style="color: #606266; font-size: 14px;">
+                            ⏰ 下次跟进: <strong style="color: #409eff;">2025-11-15</strong>
+                        </div>
+                    </div>
+
+                    <!-- 跟进记录2 -->
+                    <div style="border-left: 3px solid #67c23a; padding-left: 20px; position: relative;">
+                        <div style="position: absolute; left: -8px; top: 0; width: 12px; height: 12px; background: #67c23a; border-radius: 50%;"></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <div style="font-weight: bold;">李老师 (国际本科)</div>
+                            <div style="color: #909399; font-size: 14px;">2025-11-08 10:20</div>
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <span class="tag tag-warning">跟进结果: 待定</span>
+                        </div>
+                        <div style="background: #f5f7fa; padding: 12px; border-radius: 4px; line-height: 1.6; margin-bottom: 8px;">
+                            初次电话沟通,了解了学生的基本情况和学习成绩。学生对出国留学有一定兴趣,但家长还在犹豫中,需要进一步了解费用和学校情况。
+                        </div>
+                        <div style="color: #606266; font-size: 14px;">
+                            ⏰ 下次跟进: <strong style="color: #409eff;">2025-11-10</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧:快捷操作 -->
+            <div>
+                <div class="content-card">
+                    <div class="card-title">⚡ 快捷操作</div>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn btn-primary" style="width: 100%; padding: 12px;">
+                            📞 添加跟进记录
+                        </button>
+                        <button class="btn btn-success" style="width: 100%; padding: 12px;">
+                            ✅ 提交审核
+                        </button>
+                        <button class="btn btn-warning" style="width: 100%; padding: 12px;">
+                            🔄 转移名单
+                        </button>
+                        <button class="btn" style="width: 100%; padding: 12px; color: #f56c6c;">
+                            🚫 标记无效
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-title">📊 名单状态</div>
+                    <div style="padding: 15px; background: #f0f9ff; border-radius: 4px; text-align: center;">
+                        <div style="font-size: 14px; color: #909399; margin-bottom: 5px;">当前状态</div>
+                        <div style="font-size: 20px; font-weight: bold; color: #67c23a;">已跟进</div>
+                    </div>
+                    <div style="margin-top: 15px; padding: 12px; background: #fff3e0; border-radius: 4px;">
+                        <div style="font-size: 13px; color: #e6a23c; margin-bottom: 5px;">⏰ 下次跟进时间</div>
+                        <div style="font-size: 16px; font-weight: bold;">2025-11-15</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="11-consultant-workspace.html" class="back-btn">← 返回工作台</a>
+    </div>
+
+    <script>
+        function toggleEdit() {
+            const scoreView = document.getElementById('scoreView');
+            const scoreEdit = document.getElementById('scoreEdit');
+            const areaView = document.getElementById('areaView');
+            const areaEdit = document.getElementById('areaEdit');
+            const saveButtons = document.getElementById('saveButtons');
+            const editBtnText = document.getElementById('editBtnText');
+
+            if (scoreView.style.display === 'none') {
+                // 取消编辑
+                scoreView.style.display = 'block';
+                scoreEdit.style.display = 'none';
+                areaView.style.display = 'block';
+                areaEdit.style.display = 'none';
+                saveButtons.style.display = 'none';
+                editBtnText.textContent = '✏️ 编辑';
+            } else {
+                // 进入编辑模式
+                scoreView.style.display = 'none';
+                scoreEdit.style.display = 'block';
+                areaView.style.display = 'none';
+                areaEdit.style.display = 'block';
+                saveButtons.style.display = 'block';
+                editBtnText.textContent = '❌ 取消编辑';
+            }
+        }
+
+        function cancelEdit() {
+            toggleEdit();
+        }
+
+        function saveChanges() {
+            const score = document.querySelector('#scoreEdit select').value;
+            const area = document.querySelector('#areaEdit select').value;
+            
+            alert(`✅ 保存成功!\n分数段: ${score}\n区域: ${area}`);
+            
+            // 更新显示
+            document.querySelector('#scoreView').innerHTML = `<span class="tag tag-success">${score}</span>`;
+            document.getElementById('areaView').textContent = area;
+            
+            // 退出编辑模式
+            toggleEdit();
+        }
+    </script>
+</body>
+</html>

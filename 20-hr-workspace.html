@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人事工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,人事总监</span>
+            <div class="user-avatar">人</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 人事工作台</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 隐私保护说明 -->
+        <div class="content-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div style="font-size: 48px;">🔒</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 18px; margin-bottom: 8px;">隐私保护说明</div>
+                    <div style="font-size: 14px; line-height: 1.6; opacity: 0.95;">
+                        基于隐私保护原则,您仅能查看名单数量统计,无法查看学生姓名、电话等详细信息。<br>
+                        您的主要职责是根据统计数据进行合理的名单分配工作。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('statistics')">
+                    📊 名单统计
+                </div>
+                <div class="tab-item" onclick="switchTab('assign')">
+                    🎯 名单分配
+                </div>
+            </div>
+        </div>
+
+        <!-- 名单统计 Tab -->
+        <div id="statistics-tab" class="tab-content active">
+            <!-- 总体统计 -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-label">📋 待分配名单</div>
+                    <div class="stat-value">1,250</div>
+                    <div class="stat-trend">需要尽快分配</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">✅ 已分配名单</div>
+                    <div class="stat-value">3,680</div>
+                    <div class="stat-trend">分配率 74.6%</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">📅 今日新增</div>
+                    <div class="stat-value">120</div>
+                    <div class="stat-trend">较昨日 +12</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">📈 本周新增</div>
+                    <div class="stat-value">580</div>
+                    <div class="stat-trend">日均 116 条</div>
+                </div>
+            </div>
+
+            <!-- 按部门分布 -->
+            <div class="content-card">
+                <div class="card-title">🏢 名单分配统计 - 按部门分布</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>部门名称</th>
+                            <th>待分配</th>
+                            <th>已分配</th>
+                            <th>分配率</th>
+                            <th>今日新增</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>营销一部</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">320</span></td>
+                            <td>890</td>
+                            <td><span class="tag tag-success">73.5%</span></td>
+                            <td>28</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="quickAssign('营销一部', 320)">快速分配</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>营销二部</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">280</span></td>
+                            <td>750</td>
+                            <td><span class="tag tag-success">72.8%</span></td>
+                            <td>25</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="quickAssign('营销二部', 280)">快速分配</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>渠道部</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">450</span></td>
+                            <td>1,580</td>
+                            <td><span class="tag tag-warning">77.8%</span></td>
+                            <td>52</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="quickAssign('渠道部', 450)">快速分配</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>行政部</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">200</span></td>
+                            <td>460</td>
+                            <td><span class="tag tag-primary">69.7%</span></td>
+                            <td>15</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="quickAssign('行政部', 200)">快速分配</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 按项目分布 -->
+            <div class="content-card">
+                <div class="card-title">🎯 名单分配统计 - 按项目分布</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>项目名称</th>
+                            <th>待分配</th>
+                            <th>已分配</th>
+                            <th>分配率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>国际本科</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">520</span></td>
+                            <td>1,280</td>
+                            <td><span class="tag tag-success">71.1%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>初升高</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">380</span></td>
+                            <td>980</td>
+                            <td><span class="tag tag-success">72.0%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>单招</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">250</span></td>
+                            <td>850</td>
+                            <td><span class="tag tag-warning">77.3%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>志愿</strong></td>
+                            <td><span style="color: #e6a23c; font-size: 16px; font-weight: bold;">100</span></td>
+                            <td>570</td>
+                            <td><span class="tag tag-success">85.1%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 名单分配 Tab -->
+        <div id="assign-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">🎯 批量分配名单</div>
+                
+                <!-- 步骤1: 分配数量和来源 -->
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">步骤1: 选择分配来源和数量</div>
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label class="form-label">从哪个池子分配 <span style="color: #f56c6c;">*</span></label>
+                            <select class="form-select" id="sourcePool">
+                                <option value="global">全局待分配池 (1250条)</option>
+                                <option value="dept1">营销一部待分配池 (320条)</option>
+                                <option value="dept2">营销二部待分配池 (280条)</option>
+                                <option value="dept3">渠道部待分配池 (450条)</option>
+                            </select>
+                        </div>
+                        <div class="form-item">
+                            <label class="form-label">分配数量 <span style="color: #f56c6c;">*</span></label>
+                            <input type="number" class="form-input" id="assignAmount" placeholder="请输入分配数量">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤2: 选择分配目标 -->
+                <div style="background: #fff3e0; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #e6a23c;">步骤2: 选择分配目标</div>
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label class="form-label">分配类型 <span style="color: #f56c6c;">*</span></label>
+                            <select class="form-select" id="assignType" onchange="updateAssignTarget()">
+                                <option value="">请选择分配类型</option>
+                                <option value="dept">分配到部门(进入部门待分配池)</option>
+                                <option value="consultant">分配到咨询师(需选部门+项目)</option>
+                                <option value="sales">分配到电销(需选部门+电销)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 分配到部门 -->
+                    <div id="deptTarget" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-item">
+                                <label class="form-label">目标部门 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select">
+                                    <option value="">请选择部门</option>
+                                    <option value="dept1">营销一部</option>
+                                    <option value="dept2">营销二部</option>
+                                    <option value="dept3">渠道部</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分配到咨询师 -->
+                    <div id="consultantTarget" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-item">
+                                <label class="form-label">选择部门 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select" id="consultantDept" onchange="updateProjectAndConsultant()">
+                                    <option value="">请选择部门</option>
+                                    <option value="dept1">营销一部</option>
+                                    <option value="dept2">营销二部</option>
+                                    <option value="dept3">渠道部</option>
+                                </select>
+                            </div>
+                            <div class="form-item">
+                                <label class="form-label">选择项目 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select" id="consultantProject" onchange="updateConsultantList()" disabled>
+                                    <option value="">请先选择部门</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-item">
+                                <label class="form-label">选择咨询师 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select" id="consultantSelect" disabled>
+                                    <option value="">请先选择部门和项目</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分配到电销 -->
+                    <div id="salesTarget" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-item">
+                                <label class="form-label">选择部门 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select" id="salesDept" onchange="updateSalesList()">
+                                    <option value="">请选择部门</option>
+                                    <option value="dept1">营销一部</option>
+                                    <option value="dept2">营销二部</option>
+                                    <option value="dept3">渠道部</option>
+                                </select>
+                            </div>
+                            <div class="form-item">
+                                <label class="form-label">选择电销 <span style="color: #f56c6c;">*</span></label>
+                                <select class="form-select" id="salesSelect" disabled>
+                                    <option value="">请先选择部门</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-item" style="flex: 1;">
+                        <label class="form-label">分配备注</label>
+                        <textarea class="form-input" rows="2" placeholder="请输入分配备注(选填)"></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" style="padding: 10px 30px;" onclick="confirmAssign()">确认分配</button>
+                    <button class="btn" style="padding: 10px 30px; margin-left: 10px;" onclick="resetAssignForm()">重置表单</button>
+                </div>
+            </div>
+
+            <!-- 最近分配记录 -->
+            <div class="content-card">
+                <div class="card-title">📝 最近分配记录</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>分配时间</th>
+                            <th>数量</th>
+                            <th>目标部门</th>
+                            <th>目标咨询师</th>
+                            <th>操作人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-11-10 14:30</td>
+                            <td><strong>50</strong> 条</td>
+                            <td>营销一部</td>
+                            <td>李老师</td>
+                            <td>人事总监</td>
+                        </tr>
+                        <tr>
+                            <td>2025-11-10 10:15</td>
+                            <td><strong>80</strong> 条</td>
+                            <td>营销二部</td>
+                            <td>王老师</td>
+                            <td>人事总监</td>
+                        </tr>
+                        <tr>
+                            <td>2025-11-09 16:20</td>
+                            <td><strong>120</strong> 条</td>
+                            <td>渠道部</td>
+                            <td>-</td>
+                            <td>人事总监</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速分配弹窗 -->
+    <div id="quickAssignModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span id="quickAssignModalTitle">🎯 快速分配 - 营销一部</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📋 待分配数量</div>
+                    <div style="font-size: 24px; font-weight: bold; color: #409eff;"><span id="pendingCount">320</span> 条</div>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分配数量 <span style="color: #f56c6c;">*</span></label>
+                    <input type="number" class="form-input" id="assignCount" placeholder="请输入分配数量">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分配到咨询师</label>
+                    <select class="form-select">
+                        <option>平均分配到部门所有咨询师</option>
+                        <option>李老师</option>
+                        <option>王老师</option>
+                        <option>赵老师</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmQuickAssign()">确认分配</button>
+                <button class="btn" onclick="closeModal('quickAssignModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 切换tab激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            // 切换内容显示
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function quickAssign(deptName, count) {
+            document.getElementById('quickAssignModalTitle').textContent = '🎯 快速分配 - ' + deptName;
+            document.getElementById('pendingCount').textContent = count;
+            document.getElementById('assignCount').value = '';
+            document.getElementById('quickAssignModal').classList.add('active');
+        }
+
+        function confirmQuickAssign() {
+            const count = document.getElementById('assignCount').value;
+            if (!count || count <= 0) {
+                alert('❌ 请输入有效的分配数量!');
+                return;
+            }
+            alert(`✅ 成功分配 ${count} 条名单!`);
+            closeModal('quickAssignModal');
+        }
+
+        // 更新分配目标区域显示
+        function updateAssignTarget() {
+            const type = document.getElementById('assignType').value;
+            
+            // 隐藏所有目标区域
+            document.getElementById('deptTarget').style.display = 'none';
+            document.getElementById('consultantTarget').style.display = 'none';
+            document.getElementById('salesTarget').style.display = 'none';
+            
+            // 显示对应的目标区域
+            if (type === 'dept') {
+                document.getElementById('deptTarget').style.display = 'block';
+            } else if (type === 'consultant') {
+                document.getElementById('consultantTarget').style.display = 'block';
+            } else if (type === 'sales') {
+                document.getElementById('salesTarget').style.display = 'block';
+            }
+        }
+
+        // 更新项目列表(根据部门)
+        function updateProjectAndConsultant() {
+            const dept = document.getElementById('consultantDept').value;
+            const projectSelect = document.getElementById('consultantProject');
+            const consultantSelect = document.getElementById('consultantSelect');
+            
+            if (!dept) {
+                projectSelect.disabled = true;
+                projectSelect.innerHTML = '<option value="">请先选择部门</option>';
+                consultantSelect.disabled = true;
+                consultantSelect.innerHTML = '<option value="">请先选择部门和项目</option>';
+                return;
+            }
+            
+            projectSelect.disabled = false;
+            projectSelect.innerHTML = `
+                <option value="">请选择项目</option>
+                <option value="gjbk">国际本科</option>
+                <option value="csh">初升高</option>
+                <option value="dz">单招</option>
+                <option value="zy">志愿</option>
+                <option value="ai">AI 1V1培训</option>
+            `;
+            
+            // 重置咨询师列表
+            consultantSelect.disabled = true;
+            consultantSelect.innerHTML = '<option value="">请先选择项目</option>';
+        }
+
+        // 更新咨询师列表(根据部门+项目)
+        function updateConsultantList() {
+            const dept = document.getElementById('consultantDept').value;
+            const project = document.getElementById('consultantProject').value;
+            const consultantSelect = document.getElementById('consultantSelect');
+            
+            if (!dept || !project) {
+                consultantSelect.disabled = true;
+                consultantSelect.innerHTML = '<option value="">请先选择部门和项目</option>';
+                return;
+            }
+            
+            // 根据部门+项目匹配的咨询师(模拟数据)
+            consultantSelect.disabled = false;
+            consultantSelect.innerHTML = `
+                <option value="">请选择咨询师</option>
+                <option value="c1">李老师 (擅长: ${project})</option>
+                <option value="c2">王老师 (擅长: ${project})</option>
+                <option value="c3">赵老师 (擅长: ${project})</option>
+            `;
+        }
+
+        // 更新电销列表(根据部门)
+        function updateSalesList() {
+            const dept = document.getElementById('salesDept').value;
+            const salesSelect = document.getElementById('salesSelect');
+            
+            if (!dept) {
+                salesSelect.disabled = true;
+                salesSelect.innerHTML = '<option value="">请先选择部门</option>';
+                return;
+            }
+            
+            salesSelect.disabled = false;
+            salesSelect.innerHTML = `
+                <option value="">请选择电销</option>
+                <option value="s1">张三(电销)</option>
+                <option value="s2">李四(电销)</option>
+                <option value="s3">王五(电销)</option>
+            `;
+        }
+
+        // 确认分配
+        function confirmAssign() {
+            const amount = document.getElementById('assignAmount').value;
+            const type = document.getElementById('assignType').value;
+            
+            if (!amount || amount <= 0) {
+                alert('❌ 请输入有效的分配数量!');
+                return;
+            }
+            
+            if (!type) {
+                alert('❌ 请选择分配类型!');
+                return;
+            }
+            
+            alert(`✅ 成功分配 ${amount} 条名单!`);
+            resetAssignForm();
+        }
+
+        // 重置分配表单
+        function resetAssignForm() {
+            document.getElementById('assignAmount').value = '';
+            document.getElementById('assignType').value = '';
+            updateAssignTarget();
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

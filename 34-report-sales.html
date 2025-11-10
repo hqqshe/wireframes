@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电销工作报表</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span><a href="32-report-overview.html" style="color:inherit;text-decoration:none;">统计报表</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="33-report-consultant.html" style="color:inherit;text-decoration:none;">咨询师业绩</a></span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📈</span>
+            <span>电销报表</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="35-report-channel.html" style="color:inherit;text-decoration:none;">渠道报表</a></span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span><a href="36-report-audit.html" style="color:inherit;text-decoration:none;">审核报表</a></span>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📈 电销工作报表</div>
+                <div class="breadcrumb">首页 <span>/</span> 数据统计 <span>/</span> 电销工作报表</div>
+            </div>
+        </div>
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📞 电销总人数</div>
+                <div class="stat-value">15</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">📤 本月提交总数</div>
+                <div class="stat-value">1,280</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">📊 平均提交率</div>
+                <div class="stat-value">92%</div>
+            </div>
+        </div>
+        <div class="content-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>部门</th>
+                        <th>分配数</th>
+                        <th>提交数</th>
+                        <th>提交率</th>
+                        <th>有效率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>张电销</strong></td>
+                        <td>营销一部</td>
+                        <td>320</td>
+                        <td>295</td>
+                        <td><span class="tag tag-success">92%</span></td>
+                        <td><span class="tag tag-success">95%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>王电销</strong></td>
+                        <td>营销二部</td>
+                        <td>280</td>
+                        <td>260</td>
+                        <td><span class="tag tag-success">93%</span></td>
+                        <td><span class="tag tag-success">94%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

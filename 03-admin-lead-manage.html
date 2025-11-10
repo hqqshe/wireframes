@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名单管理 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .tab-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='02-admin-dashboard.html'" style="cursor: pointer;">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='04-admin-project-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='05-admin-role-permission.html'" style="cursor: pointer;">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='07-admin-dict-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='08-admin-dept-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📋 名单管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 名单管理</div>
+            </div>
+        </div>
+
+
+        <!-- 数据统计卡片 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 名单总数</div>
+                <div class="stat-value">12,580</div>
+                <div class="stat-trend up">↑ 较上月 +15.6%</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">⏳ 待分配</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-trend">今日新增 120</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 已分配</div>
+                <div class="stat-value">3,680</div>
+                <div class="stat-trend">分配率 74.6%</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-label">🚫 无效名单</div>
+                <div class="stat-value">320</div>
+                <div class="stat-trend">占比 2.5%</div>
+            </div>
+        </div>
+
+        <!-- 筛选条件 -->
+        <div class="content-card">
+            <div class="card-title">🔍 筛选条件</div>
+            <div class="form-row">
+                <div class="form-item">
+                    <label class="form-label">姓名/电话</label>
+                    <input type="text" class="form-input" placeholder="请输入姓名或电话">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分数段</label>
+                    <select class="form-select">
+                        <option>全部</option>
+                        <option>300以下</option>
+                        <option>300-350</option>
+                        <option>350-400</option>
+                        <option>400-450</option>
+                        <option>450-500</option>
+                        <option>500以上</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">项目</label>
+                    <select class="form-select">
+                        <option>全部项目</option>
+                        <option>国际本科</option>
+                        <option>初升高</option>
+                        <option>单招</option>
+                        <option>志愿</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">部门</label>
+                    <select class="form-select">
+                        <option>全部部门</option>
+                        <option>营销一部</option>
+                        <option>营销二部</option>
+                        <option>渠道部</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-item">
+                    <label class="form-label">跟进状态</label>
+                    <select class="form-select">
+                        <option>全部状态</option>
+                        <option>未分配</option>
+                        <option>已分配</option>
+                        <option>跟进中</option>
+                        <option>已成交</option>
+                        <option>无效</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">指定跟进日期</label>
+                    <input type="date" class="form-input" placeholder="下次跟进日期">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">区域</label>
+                    <select class="form-select">
+                        <option>全部区域</option>
+                        <option>渝中区</option>
+                        <option>江北区</option>
+                        <option>南岸区</option>
+                    </select>
+                </div>
+                <div class="form-item" style="display: flex; align-items: flex-end; gap: 10px;">
+                    <button class="btn btn-primary">🔍 查询</button>
+                    <button class="btn">🔄 重置</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据列表 -->
+        <div class="content-card">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button class="btn btn-primary" onclick="showAddModal()">+ 新增名单</button>
+                    <button class="btn btn-success" onclick="showImportModal()">📥 导入名单</button>
+                    <button class="btn btn-warning" onclick="showAssignModal()">🎯 批量分配</button>
+                    <button class="btn" onclick="showInvalidLeads()">🚫 无效名单</button>
+                    <button class="btn">📥 导出Excel</button>
+                </div>
+                <div class="toolbar-right">
+                    <span style="color: #909399; font-size: 14px;">共 <strong>12,580</strong> 条记录</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>分数段</th>
+                            <th>年级</th>
+                            <th>区域</th>
+                            <th>项目</th>
+                            <th>咨询师</th>
+                            <th>跟进状态</th>
+                            <th>分配时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><strong>王晓明</strong></td>
+                            <td>138****1234</td>
+                            <td><span class="tag tag-success">450-500</span></td>
+                            <td>高三</td>
+                            <td>渝中区</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>李老师</td>
+                            <td><span class="tag tag-success">已跟进</span></td>
+                            <td>2025-11-10</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showDetailModal()">查看</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showEditModal()">编辑</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showAssignSingleModal()">分配</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><strong>李小红</strong></td>
+                            <td>139****5678</td>
+                            <td><span class="tag tag-warning">400-450</span></td>
+                            <td>高三</td>
+                            <td>江北区</td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td>-</td>
+                            <td><span class="tag tag-warning">待分配</span></td>
+                            <td>2025-11-10</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showDetailModal()">查看</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showEditModal()">编辑</button>
+                                <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showAssignSingleModal()">分配</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><strong>张伟</strong></td>
+                            <td>137****9012</td>
+                            <td><span class="tag tag-success">500-550</span></td>
+                            <td>高三</td>
+                            <td>南岸区</td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>赵老师</td>
+                            <td><span class="tag tag-success">跟进中</span></td>
+                            <td>2025-11-05</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showDetailModal()">查看</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showEditModal()">编辑</button>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showAssignSingleModal()">分配</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <div class="page-item">首页</div>
+                <div class="page-item">上一页</div>
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item">下一页</div>
+                <div class="page-item">尾页</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑名单弹窗 -->
+    <div id="addModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span id="modalTitle">📝 新增名单</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">姓名 <span style="color: #f56c6c;">*</span></label>
+                        <input type="text" class="form-input" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">电话 <span style="color: #f56c6c;">*</span></label>
+                        <input type="text" class="form-input" placeholder="请输入电话">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">性别</label>
+                        <select class="form-select">
+                            <option>男</option>
+                            <option>女</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">年级</label>
+                        <select class="form-select">
+                            <option>高三</option>
+                            <option>高二</option>
+                            <option>高一</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">分数段</label>
+                        <select class="form-select">
+                            <option>400-450</option>
+                            <option>450-500</option>
+                            <option>500-550</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">区域</label>
+                        <select class="form-select">
+                            <option>渝中区</option>
+                            <option>江北区</option>
+                            <option>南岸区</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">学校</label>
+                        <input type="text" class="form-input" placeholder="请输入学校">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">项目</label>
+                        <select class="form-select">
+                            <option>国际本科</option>
+                            <option>初升高</option>
+                            <option>单招</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">确定</button>
+                <button class="btn" onclick="closeModal('addModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导入名单弹窗 -->
+    <div id="importModal" class="modal-overlay">
+        <div class="modal" style="min-width: 700px;">
+            <div class="modal-header">📥 导入名单</div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <button class="btn btn-primary">⬇️ 下载Excel模板</button>
+                    <span style="margin-left: 10px; color: #909399; font-size: 13px;">模板字段: 姓名*、电话*、性别、年级、分数、学校、区域</span>
+                </div>
+                <div style="border: 2px dashed #dcdfe6; border-radius: 4px; padding: 60px 20px; text-align: center; background: #fafafa; cursor: pointer;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <div>点击或拖拽文件到此区域上传</div>
+                    <div style="font-size: 12px; color: #909399; margin-top: 5px;">支持.xlsx .xls格式,文件大小不超过10MB</div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f0f9ff; border-radius: 4px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📋 导入时配置</div>
+                    
+                    <div class="form-item">
+                        <label class="form-label">项目选择 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="importProject1" onchange="updateProjectLevel2()">
+                            <option value="">请选择项目</option>
+                            <option value="csh">初升高</option>
+                            <option value="gjbk">国际本科</option>
+                            <option value="dz">单招</option>
+                            <option value="zy">志愿</option>
+                            <option value="ai">AI 1V1培训</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item" id="projectLevel2" style="display: none;">
+                        <label class="form-label">二级项目</label>
+                        <select class="form-select" id="importProject2" onchange="updateProjectLevel3()">
+                            <option>请选择</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item" id="projectLevel3" style="display: none;">
+                        <label class="form-label">三级项目</label>
+                        <select class="form-select">
+                            <option>请选择</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item">
+                        <label class="form-label">区域选择</label>
+                        <select class="form-select">
+                            <option>请选择区域</option>
+                            <option>渝中区</option>
+                            <option>江北区</option>
+                            <option>南岸区</option>
+                            <option>渝北区</option>
+                            <option>九龙坡区</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item">
+                        <label class="form-label">分配选项 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="assignType" onchange="updateAssignOptions()">
+                            <option value="none">暂不分配(进入待分配池)</option>
+                            <option value="dept">直接分配到部门</option>
+                            <option value="consultant">直接分配到咨询师</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item" id="deptSelect" style="display: none;">
+                        <label class="form-label">选择部门</label>
+                        <select class="form-select">
+                            <option>请选择部门</option>
+                            <option>营销一部</option>
+                            <option>营销二部</option>
+                            <option>渠道部</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-item" id="consultantSelect" style="display: none;">
+                        <label class="form-label">选择咨询师</label>
+                        <select class="form-select">
+                            <option>请选择咨询师</option>
+                            <option>李老师 (国际本科)</option>
+                            <option>王老师 (初升高)</option>
+                            <option>赵老师 (单招)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success">开始导入</button>
+                <button class="btn" onclick="closeModal('importModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量分配弹窗 -->
+    <div id="assignModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">🎯 批量分配名单</div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="color: #409eff; font-weight: bold; margin-bottom: 5px;">已选择 <span style="font-size: 18px;">12</span> 条名单</div>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">分配类型</label>
+                    <select class="form-select">
+                        <option>咨询师</option>
+                        <option>电销</option>
+                        <option>部门</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">选择部门</label>
+                    <select class="form-select">
+                        <option>营销一部</option>
+                        <option>营销二部</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">选择咨询师</label>
+                    <select class="form-select">
+                        <option>李老师 (国际本科)</option>
+                        <option>王老师 (初升高)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success">确认分配</button>
+                <button class="btn" onclick="closeModal('assignModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function showAddModal() {
+            document.getElementById('modalTitle').textContent = '📝 新增名单';
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function showEditModal() {
+            document.getElementById('modalTitle').textContent = '✏️ 编辑名单';
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function showImportModal() {
+            document.getElementById('importModal').classList.add('active');
+        }
+
+        function showAssignModal() {
+            document.getElementById('assignModal').classList.add('active');
+        }
+
+        function showAssignSingleModal() {
+            document.getElementById('assignModal').classList.add('active');
+        }
+
+        function showDetailModal() {
+            window.location.href = '12-consultant-lead-detail.html';
+        }
+
+        function showInvalidLeads() {
+            alert('💡 将显示无效名单列表');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 项目多级联动
+        function updateProjectLevel2() {
+            const project1 = document.getElementById('importProject1').value;
+            const level2 = document.getElementById('projectLevel2');
+            const level3 = document.getElementById('projectLevel3');
+            const select2 = document.getElementById('importProject2');
+            
+            // 清空下级选择
+            select2.innerHTML = '<option>请选择</option>';
+            level3.style.display = 'none';
+            
+            if (project1 === 'csh') {
+                // 初升高 - 2级联动
+                level2.style.display = 'block';
+                select2.innerHTML = `
+                    <option>请选择学校</option>
+                    <option>XX中学</option>
+                    <option>XXX中学</option>
+                    <option>XXXX中学</option>
+                `;
+            } else if (project1 === 'gjbk') {
+                // 国际本科 - 3级联动
+                level2.style.display = 'block';
+                select2.innerHTML = `
+                    <option>请选择院校</option>
+                    <option value="cqzd">重大</option>
+                    <option value="cqkd">科大</option>
+                    <option value="cqcw">川外</option>
+                `;
+            } else {
+                // 1级项目
+                level2.style.display = 'none';
+            }
+        }
+
+        function updateProjectLevel3() {
+            const project2 = document.getElementById('importProject2').value;
+            const level3 = document.getElementById('projectLevel3');
+            const select3 = level3.querySelector('select');
+            
+            if (project2 === 'cqzd') {
+                level3.style.display = 'block';
+                select3.innerHTML = `
+                    <option>请选择国家</option>
+                    <option>新西兰</option>
+                    <option>澳洲</option>
+                    <option>英国</option>
+                `;
+            } else if (project2 === 'cqkd') {
+                level3.style.display = 'block';
+                select3.innerHTML = `
+                    <option>请选择国家</option>
+                    <option>美国</option>
+                    <option>日本</option>
+                    <option>韩国</option>
+                `;
+            } else if (project2 === 'cqcw') {
+                level3.style.display = 'block';
+                select3.innerHTML = `
+                    <option>请选择国家</option>
+                    <option>欧洲</option>
+                    <option>加拿大</option>
+                `;
+            } else {
+                level3.style.display = 'none';
+            }
+        }
+
+        // 分配选项联动
+        function updateAssignOptions() {
+            const assignType = document.getElementById('assignType').value;
+            const deptSelect = document.getElementById('deptSelect');
+            const consultantSelect = document.getElementById('consultantSelect');
+            
+            deptSelect.style.display = 'none';
+            consultantSelect.style.display = 'none';
+            
+            if (assignType === 'dept') {
+                deptSelect.style.display = 'block';
+            } else if (assignType === 'consultant') {
+                consultantSelect.style.display = 'block';
+            }
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

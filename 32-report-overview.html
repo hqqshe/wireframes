@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名单统计看板</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">🏠</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📊</span>
+            <span>统计报表</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span>咨询师业绩</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span>电销报表</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span>渠道报表</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📊 名单统计看板</div>
+                <div class="breadcrumb">首页 <span>/</span> 数据统计 <span>/</span> 名单统计看板</div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <select class="form-select" style="width: 150px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                    <option>自定义</option>
+                </select>
+                <button class="btn btn-primary">🔄 刷新数据</button>
+                <button class="btn">📥 导出报表</button>
+            </div>
+        </div>
+
+        <!-- 核心指标 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 名单总数</div>
+                <div class="stat-value">12,580</div>
+                <div class="stat-trend up">↑ 较上月 +15.6%</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 已分配</div>
+                <div class="stat-value">3,680</div>
+                <div class="stat-trend">分配率 74.6%</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">🎯 跟进中</div>
+                <div class="stat-value">2,450</div>
+                <div class="stat-trend">跟进率 66.6%</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">💰 已成交</div>
+                <div class="stat-value">890</div>
+                <div class="stat-trend up">↑ 转化率 24.2%</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-label">🚫 无效名单</div>
+                <div class="stat-value">320</div>
+                <div class="stat-trend">占比 2.5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⏳ 待分配</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-trend">今日新增 120</div>
+            </div>
+        </div>
+
+        <!-- 趋势图表 -->
+        <div class="content-card">
+            <div class="card-title">📈 名单增长趋势 (最近30天)</div>
+            <div style="height: 350px; background: #f5f7fa; border-radius: 4px; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 15px; font-size: 14px;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 12px; height: 12px; background: #409eff; border-radius: 2px;"></div>
+                        <span>新增名单</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 12px; height: 12px; background: #67c23a; border-radius: 2px;"></div>
+                        <span>已分配</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 12px; height: 12px; background: #e6a23c; border-radius: 2px;"></div>
+                        <span>已成交</span>
+                    </div>
+                </div>
+                <div style="text-align: center; color: #909399;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                    <div style="font-size: 16px; margin-bottom: 5px;">折线图: 显示最近30天名单增长趋势</div>
+                    <div style="font-size: 12px;">横轴:日期 | 纵轴:名单数量</div>
+                    <div style="font-size: 12px; margin-top: 10px; color: #606266;">
+                        峰值: 11月5日 (185条) | 均值: 142条/天
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- 项目分布 -->
+            <div class="content-card">
+                <div class="card-title">🎯 项目分布</div>
+                <div style="height: 320px; background: #f5f7fa; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #909399;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🥧</div>
+                        <div style="font-size: 16px; margin-bottom: 10px;">饼图: 各项目名单占比</div>
+                        <div style="font-size: 14px; text-align: left; display: inline-block;">
+                            <div style="margin: 5px 0;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #409eff; margin-right: 8px; border-radius: 2px;"></span>
+                                国际本科: <strong>35%</strong> (4,403条)
+                            </div>
+                            <div style="margin: 5px 0;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #67c23a; margin-right: 8px; border-radius: 2px;"></span>
+                                初升高: <strong>28%</strong> (3,522条)
+                            </div>
+                            <div style="margin: 5px 0;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #e6a23c; margin-right: 8px; border-radius: 2px;"></span>
+                                单招: <strong>20%</strong> (2,516条)
+                            </div>
+                            <div style="margin: 5px 0;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #f56c6c; margin-right: 8px; border-radius: 2px;"></span>
+                                志愿: <strong>10%</strong> (1,258条)
+                            </div>
+                            <div style="margin: 5px 0;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #909399; margin-right: 8px; border-radius: 2px;"></span>
+                                其他: <strong>7%</strong> (881条)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 部门分布 -->
+            <div class="content-card">
+                <div class="card-title">🏢 部门名单分布</div>
+                <div style="height: 320px; background: #f5f7fa; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #909399;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                        <div style="font-size: 16px; margin-bottom: 10px;">柱状图: 各部门名单数量对比</div>
+                        <div style="font-size: 14px; text-align: left; display: inline-block;">
+                            <div style="margin: 8px 0;">
+                                <span style="font-weight: bold; display: inline-block; width: 100px;">营销一部:</span>
+                                <div style="display: inline-block; width: 200px; height: 20px; background: #ecf5ff; border-radius: 2px; position: relative; vertical-align: middle;">
+                                    <div style="width: 75%; height: 100%; background: #409eff; border-radius: 2px;"></div>
+                                    <span style="position: absolute; right: 5px; top: 0; line-height: 20px; font-size: 12px;">3,200</span>
+                                </div>
+                            </div>
+                            <div style="margin: 8px 0;">
+                                <span style="font-weight: bold; display: inline-block; width: 100px;">营销二部:</span>
+                                <div style="display: inline-block; width: 200px; height: 20px; background: #f0f9ff; border-radius: 2px; position: relative; vertical-align: middle;">
+                                    <div style="width: 90%; height: 100%; background: #67c23a; border-radius: 2px;"></div>
+                                    <span style="position: absolute; right: 5px; top: 0; line-height: 20px; font-size: 12px;">3,850</span>
+                                </div>
+                            </div>
+                            <div style="margin: 8px 0;">
+                                <span style="font-weight: bold; display: inline-block; width: 100px;">渠道部:</span>
+                                <div style="display: inline-block; width: 200px; height: 20px; background: #fdf6ec; border-radius: 2px; position: relative; vertical-align: middle;">
+                                    <div style="width: 60%; height: 100%; background: #e6a23c; border-radius: 2px;"></div>
+                                    <span style="position: absolute; right: 5px; top: 0; line-height: 20px; font-size: 12px;">2,530</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分数段分布 -->
+        <div class="content-card">
+            <div class="card-title">📊 分数段分布统计</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">300以下</div>
+                    <div style="font-size: 28px; font-weight: bold;">520</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 4.1%</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">300-350</div>
+                    <div style="font-size: 28px; font-weight: bold;">1,250</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 9.9%</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">350-400</div>
+                    <div style="font-size: 28px; font-weight: bold;">2,180</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 17.3%</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">400-450</div>
+                    <div style="font-size: 28px; font-weight: bold;">3,560</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 28.3%</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">450-500</div>
+                    <div style="font-size: 28px; font-weight: bold;">2,890</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 23.0%</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">500以上</div>
+                    <div style="font-size: 28px; font-weight: bold;">2,180</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">占比 17.3%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 转化漏斗 -->
+        <div class="content-card">
+            <div class="card-title">🎯 名单转化漏斗</div>
+            <div style="padding: 40px 60px;">
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: bold;">新增名单</span>
+                        <span style="font-weight: bold; color: #409eff;">12,580</span>
+                    </div>
+                    <div style="width: 100%; height: 40px; background: linear-gradient(90deg, #409eff 0%, #66b1ff 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        100%
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: bold;">已分配</span>
+                        <span style="font-weight: bold; color: #67c23a;">3,680</span>
+                    </div>
+                    <div style="width: 75%; height: 40px; background: linear-gradient(90deg, #67c23a 0%, #85ce61 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto;">
+                        74.6% (流失 25.4%)
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: bold;">已跟进</span>
+                        <span style="font-weight: bold; color: #e6a23c;">2,450</span>
+                    </div>
+                    <div style="width: 50%; height: 40px; background: linear-gradient(90deg, #e6a23c 0%, #ebb563 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto;">
+                        66.6% (流失 33.4%)
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: bold;">已成交</span>
+                        <span style="font-weight: bold; color: #f56c6c;">890</span>
+                    </div>
+                    <div style="width: 25%; height: 40px; background: linear-gradient(90deg, #f56c6c 0%, #f78989 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto;">
+                        24.2% 最终转化
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

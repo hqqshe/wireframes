@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部门人事工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张人事 (营销一部)</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 部门人事工作台 - 营销一部</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 隐私保护说明 -->
+        <div class="content-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div style="font-size: 48px;">🔒</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 18px; margin-bottom: 8px;">隐私保护说明</div>
+                    <div style="font-size: 14px; line-height: 1.6; opacity: 0.95;">
+                        基于隐私保护原则,您仅能查看本部门名单数量统计,无法查看学生姓名、电话等详细信息。<br>
+                        您的主要职责是根据统计数据进行本部门的名单分配工作。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('statistics')">
+                    📊 名单统计
+                </div>
+                <div class="tab-item" onclick="switchTab('assign')">
+                    🎯 名单分配
+                </div>
+            </div>
+        </div>
+
+        <!-- 名单统计 Tab -->
+        <div id="statistics-tab" class="tab-content active">
+            <!-- 总体统计 -->
+            <div class="stat-cards">
+                <div class="stat-card warning">
+                    <div class="stat-label">📋 待分配名单</div>
+                    <div class="stat-value">320</div>
+                    <div class="stat-trend">需尽快分配</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">✅ 已分配名单</div>
+                    <div class="stat-value">890</div>
+                    <div class="stat-trend">分配率 73.6%</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-label">📅 本周新增</div>
+                    <div class="stat-value">85</div>
+                    <div class="stat-trend">日均 17 条</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">👥 本部门人员</div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-trend">咨询师 5人 电销 3人</div>
+                </div>
+            </div>
+
+            <!-- 咨询师分配情况 -->
+            <div class="content-card">
+                <div class="card-title">🎯 咨询师分配情况</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>咨询师</th>
+                            <th>已分配数量</th>
+                            <th>本周跟进</th>
+                            <th>本周成交</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>李老师</strong></td>
+                            <td>120</td>
+                            <td>85</td>
+                            <td>12</td>
+                            <td><span class="tag tag-success">在线</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>王老师</strong></td>
+                            <td>95</td>
+                            <td>72</td>
+                            <td>8</td>
+                            <td><span class="tag tag-success">在线</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>赵老师</strong></td>
+                            <td>88</td>
+                            <td>65</td>
+                            <td>6</td>
+                            <td><span class="tag tag-info">离线</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 电销分配情况 -->
+            <div class="content-card">
+                <div class="card-title">📞 电销分配情况</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>电销</th>
+                            <th>已分配数量</th>
+                            <th>本周提交</th>
+                            <th>提交率</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>张三</strong></td>
+                            <td>65</td>
+                            <td>58</td>
+                            <td>89.2%</td>
+                            <td><span class="tag tag-success">在线</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>李四</strong></td>
+                            <td>52</td>
+                            <td>45</td>
+                            <td>86.5%</td>
+                            <td><span class="tag tag-success">在线</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 名单分配 Tab -->
+        <div id="assign-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">🎯 批量分配名单</div>
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📊 待分配统计</div>
+                    <div style="font-size: 24px; font-weight: bold; color: #409eff;"><span>320</span> 条待分配名单</div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">分配数量 <span style="color: #f56c6c;">*</span></label>
+                        <input type="number" class="form-input" id="deptAssignCount" placeholder="请输入分配数量">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">分配类型 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="deptAssignType" onchange="updateDeptAssignOptions()">
+                            <option value="">请选择分配类型</option>
+                            <option value="consultant">分配到咨询师</option>
+                            <option value="sales">分配到电销</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 分配到咨询师 -->
+                <div id="deptConsultantOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label class="form-label">选择咨询师 <span style="color: #f56c6c;">*</span></label>
+                            <select class="form-select">
+                                <option value="">请选择咨询师</option>
+                                <option value="c1">李老师 (已分配: 120)</option>
+                                <option value="c2">王老师 (已分配: 95)</option>
+                                <option value="c3">赵老师 (已分配: 88)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分配到电销 -->
+                <div id="deptSalesOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label class="form-label">选择电销 <span style="color: #f56c6c;">*</span></label>
+                            <select class="form-select">
+                                <option value="">请选择电销</option>
+                                <option value="s1">张三 (已分配: 65)</option>
+                                <option value="s2">李四 (已分配: 52)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-item" style="flex: 1;">
+                        <label class="form-label">分配备注</label>
+                        <textarea class="form-input" rows="2" placeholder="请输入分配备注(选填)"></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" style="padding: 10px 30px;" onclick="confirmDeptAssign()">确认分配</button>
+                    <button class="btn" style="padding: 10px 30px; margin-left: 10px;" onclick="resetDeptAssignForm()">重置</button>
+                </div>
+            </div>
+
+            <!-- 最近分配记录 -->
+            <div class="content-card">
+                <div class="card-title">📝 最近分配记录</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>分配时间</th>
+                            <th>数量</th>
+                            <th>分配给</th>
+                            <th>类型</th>
+                            <th>操作人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-11-10 14:30</td>
+                            <td><strong>50</strong> 条</td>
+                            <td>李老师</td>
+                            <td><span class="tag tag-primary">咨询师</span></td>
+                            <td>张人事</td>
+                        </tr>
+                        <tr>
+                            <td>2025-11-10 10:15</td>
+                            <td><strong>30</strong> 条</td>
+                            <td>张三</td>
+                            <td><span class="tag tag-success">电销</span></td>
+                            <td>张人事</td>
+                        </tr>
+                        <tr>
+                            <td>2025-11-09 16:20</td>
+                            <td><strong>40</strong> 条</td>
+                            <td>王老师</td>
+                            <td><span class="tag tag-primary">咨询师</span></td>
+                            <td>张人事</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 切换tab激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            // 切换内容显示
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function updateDeptAssignOptions() {
+            const type = document.getElementById('deptAssignType').value;
+            document.getElementById('deptConsultantOptions').style.display = 'none';
+            document.getElementById('deptSalesOptions').style.display = 'none';
+            
+            if (type === 'consultant') {
+                document.getElementById('deptConsultantOptions').style.display = 'block';
+            } else if (type === 'sales') {
+                document.getElementById('deptSalesOptions').style.display = 'block';
+            }
+        }
+
+        function confirmDeptAssign() {
+            const count = document.getElementById('deptAssignCount').value;
+            const type = document.getElementById('deptAssignType').value;
+            
+            if (!count || count <= 0) {
+                alert('❌ 请输入有效的分配数量!');
+                return;
+            }
+            
+            if (!type) {
+                alert('❌ 请选择分配类型!');
+                return;
+            }
+            
+            alert(`✅ 成功分配 ${count} 条名单!`);
+            resetDeptAssignForm();
+        }
+
+        function resetDeptAssignForm() {
+            document.getElementById('deptAssignCount').value = '';
+            document.getElementById('deptAssignType').value = '';
+            updateDeptAssignOptions();
+        }
+    </script>
+</body>
+</html>
+

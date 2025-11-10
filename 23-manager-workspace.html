@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部门经理工作台</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张经理 (营销一部)</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">🏠</span>
+            <span>工作台</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">🏠 部门经理工作台 - 营销一部</div>
+                <div class="breadcrumb">首页 <span>/</span> 工作台</div>
+            </div>
+        </div>
+
+        <!-- 数据概览 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 部门名单总数</div>
+                <div class="stat-value">1,210</div>
+                <div class="stat-trend">本周新增 85</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">⏰ 待分配名单</div>
+                <div class="stat-value">320</div>
+                <div class="stat-trend">需尽快分配</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-label">🎯 跟进中</div>
+                <div class="stat-value">650</div>
+                <div class="stat-trend">分配率 73.8%</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 本月成交</div>
+                <div class="stat-value">45</div>
+                <div class="stat-trend up">↑ 较上月 +8</div>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('leads')">
+                    📋 名单管理 & 分配
+                </div>
+                <div class="tab-item" onclick="switchTab('staff')">
+                    👥 人员管理
+                </div>
+                <div class="tab-item" onclick="switchTab('channel')">
+                    🔗 渠道管理
+                </div>
+            </div>
+        </div>
+
+        <!-- 名单管理 Tab -->
+        <div id="leads-tab" class="tab-content active">
+            <div class="content-card">
+                <div class="card-title">🔍 名单筛选</div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">项目</label>
+                        <select class="form-select">
+                            <option>全部项目</option>
+                            <option>国际本科</option>
+                            <option>初升高</option>
+                            <option>单招</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">咨询师</label>
+                        <select class="form-select">
+                            <option>全部咨询师</option>
+                            <option>李老师</option>
+                            <option>王老师</option>
+                            <option>赵老师</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">跟进状态</label>
+                        <select class="form-select">
+                            <option>全部状态</option>
+                            <option>未跟进</option>
+                            <option>已跟进</option>
+                            <option>无需跟进</option>
+                            <option>已转移</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-item">
+                        <label class="form-label">分数段</label>
+                        <select class="form-select">
+                            <option>全部分数段</option>
+                            <option>500以上</option>
+                            <option>450-500</option>
+                            <option>400-450</option>
+                            <option>350-400</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">姓名/电话</label>
+                        <input type="text" class="form-input" placeholder="请输入姓名或电话">
+                    </div>
+                    <div class="form-item" style="display: flex; align-items: flex-end; gap: 10px;">
+                        <button class="btn btn-primary">🔍 查询</button>
+                        <button class="btn">🔄 重置</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-title">📋 本部门名单列表</div>
+                <div style="margin-bottom: 15px; text-align: right;">
+                    <button class="btn btn-primary" onclick="showBatchAssignModal()">🎯 批量分配</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" onclick="selectAll(this)"></th>
+                            <th>姓名</th>
+                            <th>电话</th>
+                            <th>项目</th>
+                            <th>分数段</th>
+                            <th>咨询师</th>
+                            <th>跟进状态</th>
+                            <th>下次跟进</th>
+                            <th>分配时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" class="lead-checkbox"></td>
+                            <td><strong>王晓明</strong></td>
+                            <td>13812345678</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td><span class="tag tag-success">450-500</span></td>
+                            <td>李老师</td>
+                            <td><span class="tag tag-success">已跟进</span></td>
+                            <td>2025-11-12</td>
+                            <td>2025-11-10 10:30</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showLeadDetail('王晓明')">查看</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="lead-checkbox"></td>
+                            <td><strong>李小红</strong></td>
+                            <td>13987654321</td>
+                            <td><span class="tag tag-info">初升高</span></td>
+                            <td><span class="tag tag-warning">400-450</span></td>
+                            <td>王老师</td>
+                            <td><span class="tag tag-info">未跟进</span></td>
+                            <td>2025-11-11</td>
+                            <td>2025-11-10 14:20</td>
+                            <td>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px;" onclick="showLeadDetail('李小红')">查看</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #fff3e0;">
+                            <td><input type="checkbox" class="lead-checkbox"></td>
+                            <td><strong>赵强</strong></td>
+                            <td>13765432109</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td><span class="tag tag-success">500以上</span></td>
+                            <td>未分配</td>
+                            <td><span class="tag" style="background: #909399;">待分配</span></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showSingleAssignModal('赵强', '13765432109', '国际本科')">分配</button>
+                            </td>
+                        </tr>
+                        <tr style="background: #fff3e0;">
+                            <td><input type="checkbox" class="lead-checkbox"></td>
+                            <td><strong>周芳</strong></td>
+                            <td>13698765432</td>
+                            <td><span class="tag tag-info">单招</span></td>
+                            <td><span class="tag tag-warning">350-400</span></td>
+                            <td>未分配</td>
+                            <td><span class="tag" style="background: #909399;">待分配</span></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" onclick="showSingleAssignModal('周芳', '13698765432', '单招')">分配</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- 人员管理 Tab -->
+        <div id="staff-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">👥 本部门人员列表</div>
+                <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; gap: 10px;">
+                        <select class="form-select" style="width: 150px;">
+                            <option>全部角色</option>
+                            <option>咨询师</option>
+                            <option>电销</option>
+                            <option>部门人事</option>
+                        </select>
+                        <input type="text" class="form-input" style="width: 200px;" placeholder="搜索姓名或手机号">
+                        <button class="btn btn-primary">🔍 查询</button>
+                    </div>
+                    <button class="btn btn-success" onclick="showAddStaffModal()">+ 添加人员</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>角色</th>
+                            <th>手机号</th>
+                            <th>擅长项目</th>
+                            <th>名单数</th>
+                            <th>本月跟进</th>
+                            <th>本月成交</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>李老师</strong></td>
+                            <td><span class="tag tag-primary">咨询师</span></td>
+                            <td>138****1234</td>
+                            <td>国际本科、初升高</td>
+                            <td>120</td>
+                            <td>85</td>
+                            <td>12</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditStaffModal('李老师')">编辑</button>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showStaffDetail('李老师')">详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>王老师</strong></td>
+                            <td><span class="tag tag-primary">咨询师</span></td>
+                            <td>139****5678</td>
+                            <td>单招、志愿</td>
+                            <td>95</td>
+                            <td>72</td>
+                            <td>8</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditStaffModal('王老师')">编辑</button>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showStaffDetail('王老师')">详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>张三</strong></td>
+                            <td><span class="tag tag-success">电销</span></td>
+                            <td>137****9012</td>
+                            <td>-</td>
+                            <td>65</td>
+                            <td>58</td>
+                            <td>-</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditStaffModal('张三')">编辑</button>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showStaffDetail('张三')">详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>李人事</strong></td>
+                            <td><span class="tag tag-info">部门人事</span></td>
+                            <td>136****3456</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditStaffModal('李人事')">编辑</button>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showStaffDetail('李人事')">详情</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 渠道管理 Tab -->
+        <div id="channel-tab" class="tab-content">
+            <div class="content-card">
+                <div class="card-title">🔗 渠道列表</div>
+                <div style="margin-bottom: 15px; text-align: right;">
+                    <button class="btn btn-success" onclick="showAddChannelModal()">+ 添加渠道</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>渠道名称</th>
+                            <th>联系人</th>
+                            <th>联系电话</th>
+                            <th>负责项目</th>
+                            <th>导入名单数</th>
+                            <th>成交数</th>
+                            <th>备注</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>渠道A - 教育机构</strong></td>
+                            <td>张先生</td>
+                            <td>13812345678</td>
+                            <td>国际本科、初升高</td>
+                            <td>1,250</td>
+                            <td>180</td>
+                            <td>合作多年,质量稳定</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditChannelModal('渠道A')">编辑</button>
+                                <button class="btn btn-warning" style="padding: 4px 6px; font-size: 12px;">禁用</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>渠道B - 培训中心</strong></td>
+                            <td>李女士</td>
+                            <td>13987654321</td>
+                            <td>单招、志愿</td>
+                            <td>850</td>
+                            <td>95</td>
+                            <td>新合作渠道</td>
+                            <td><span class="tag tag-success">启用</span></td>
+                            <td>
+                                <button class="btn" style="padding: 4px 6px; font-size: 12px;" onclick="showEditChannelModal('渠道B')">编辑</button>
+                                <button class="btn btn-warning" style="padding: 4px 6px; font-size: 12px;">禁用</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 单个分配弹窗 -->
+    <div id="singleAssignModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>🎯 分配名单 - <span id="singleLeadName"></span></span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📋 名单信息</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">姓名</div>
+                            <div style="font-weight: bold;" id="singleLeadNameDisplay"></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">电话</div>
+                            <div style="font-weight: bold;" id="singleLeadPhone"></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">项目</div>
+                            <div id="singleLeadProject"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-item">
+                    <label class="form-label">分配类型 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select" id="singleAssignType" onchange="updateSingleAssignOptions()">
+                        <option value="">请选择分配类型</option>
+                        <option value="consultant">分配到咨询师</option>
+                        <option value="sales">分配到电销</option>
+                    </select>
+                </div>
+
+                <!-- 分配到咨询师 -->
+                <div id="singleConsultantOptions" style="display: none;">
+                    <div class="form-item">
+                        <label class="form-label">选择咨询师 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="singleConsultantSelect">
+                            <option value="">请选择咨询师</option>
+                            <option value="c1">李老师</option>
+                            <option value="c2">王老师</option>
+                            <option value="c3">赵老师</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 分配到电销 -->
+                <div id="singleSalesOptions" style="display: none;">
+                    <div class="form-item">
+                        <label class="form-label">选择电销 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select">
+                            <option value="">请选择电销</option>
+                            <option value="s1">张三(电销)</option>
+                            <option value="s2">李四(电销)</option>
+                            <option value="s3">王五(电销)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">分配备注</label>
+                    <textarea class="form-input" rows="2" placeholder="请输入分配备注(选填)"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmSingleAssign()">确认分配</button>
+                <button class="btn" onclick="closeModal('singleAssignModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量分配弹窗 -->
+    <div id="batchAssignModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>🎯 批量分配名单</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">📊 已选择</div>
+                    <div style="font-size: 24px; font-weight: bold; color: #409eff;"><span id="selectedCount">0</span> 条名单</div>
+                </div>
+                
+                <div class="form-item">
+                    <label class="form-label">分配类型 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select" id="batchAssignType" onchange="updateBatchAssignOptions()">
+                        <option value="">请选择分配类型</option>
+                        <option value="consultant">分配到咨询师</option>
+                        <option value="sales">分配到电销</option>
+                    </select>
+                </div>
+
+                <!-- 分配到咨询师 -->
+                <div id="batchConsultantOptions" style="display: none;">
+                    <div class="form-item">
+                        <label class="form-label">选择项目 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="batchProjectSelect" onchange="updateBatchConsultants()">
+                            <option value="">请选择项目</option>
+                            <option value="gjbk">国际本科</option>
+                            <option value="csh">初升高</option>
+                            <option value="dz">单招</option>
+                            <option value="zy">志愿</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">选择咨询师 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select" id="batchConsultantSelect" disabled>
+                            <option>请先选择项目</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 分配到电销 -->
+                <div id="batchSalesOptions" style="display: none;">
+                    <div class="form-item">
+                        <label class="form-label">选择电销 <span style="color: #f56c6c;">*</span></label>
+                        <select class="form-select">
+                            <option value="">请选择电销</option>
+                            <option value="s1">张三(电销)</option>
+                            <option value="s2">李四(电销)</option>
+                            <option value="s3">王五(电销)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-item">
+                    <label class="form-label">分配备注</label>
+                    <textarea class="form-input" rows="2" placeholder="请输入分配备注(选填)"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmBatchAssign()">确认分配</button>
+                <button class="btn" onclick="closeModal('batchAssignModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 名单详情弹窗 -->
+    <div id="leadDetailModal" class="modal-overlay">
+        <div class="modal" style="min-width: 800px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <span>📋 名单详情 - <span id="leadName"></span></span>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📇 基础信息</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">姓名</div>
+                            <div style="font-weight: bold;">王晓明</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">电话</div>
+                            <div style="font-weight: bold;">13812345678</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">项目</div>
+                            <div><span class="tag tag-primary">国际本科</span></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">分数段</div>
+                            <div><span class="tag tag-success">450-500</span></div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">咨询师</div>
+                            <div>李老师 (本部门)</div>
+                        </div>
+                        <div>
+                            <div style="color: #909399; font-size: 14px; margin-bottom: 5px;">分配时间</div>
+                            <div>2025-11-10 10:30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📝 跟进记录 (本部门咨询师-李老师)</div>
+                    <div style="border-left: 3px solid #409eff; padding-left: 15px;">
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-10 15:30</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                电话沟通,学生对国际本科项目很有兴趣,家长支持,约定明天到访参观校园。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-success">有意向</span>
+                                <span style="color: #909399; font-size: 13px; margin-left: 10px;">下次跟进: 2025-11-12</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-09 10:15</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                首次联系,了解学生基本情况,发送了项目资料。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-info">待定</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff3e0; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">📨 提交记录 (本部门电销-张三)</div>
+                    <div style="border-left: 3px solid #e6a23c; padding-left: 15px;">
+                        <div>
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-08 14:20</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                提交给李老师,备注:学生咨询国际本科项目,有明确意向。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f5f7fa; padding: 15px; border-radius: 4px;">
+                    <div style="font-weight: bold; margin-bottom: 10px;">✅ 审核记录 (可查看)</div>
+                    <div style="border-left: 3px solid #909399; padding-left: 15px;">
+                        <div>
+                            <div style="font-weight: bold; margin-bottom: 5px;">2025-11-12 09:30</div>
+                            <div style="color: #606266; font-size: 14px; line-height: 1.6;">
+                                提交目的"到访",审核通过。
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span class="tag tag-success">审核通过</span>
+                                <span style="color: #909399; font-size: 13px; margin-left: 10px;">审核人: 审核员A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('leadDetailModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加人员弹窗 -->
+    <div id="addStaffModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>+ 添加人员</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-item">
+                    <label class="form-label">姓名 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入姓名">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">角色 <span style="color: #f56c6c;">*</span></label>
+                    <select class="form-select" onchange="updateStaffRole()">
+                        <option value="">请选择角色</option>
+                        <option value="consultant">咨询师</option>
+                        <option value="sales">电销</option>
+                        <option value="hr">部门人事</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">手机号 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入手机号">
+                </div>
+                <div class="form-item" id="projectField" style="display: none;">
+                    <label class="form-label">擅长项目</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <label><input type="checkbox"> 国际本科</label>
+                        <label><input type="checkbox"> 初升高</label>
+                        <label><input type="checkbox"> 单招</label>
+                        <label><input type="checkbox"> 志愿</label>
+                        <label><input type="checkbox"> AI 1V1培训</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">确认添加</button>
+                <button class="btn" onclick="closeModal('addStaffModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加渠道弹窗 -->
+    <div id="addChannelModal" class="modal-overlay">
+        <div class="modal" style="min-width: 600px;">
+            <div class="modal-header">
+                <span>+ 添加渠道</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-item">
+                    <label class="form-label">渠道名称 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入渠道名称">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">联系人 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入联系人">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">联系电话 <span style="color: #f56c6c;">*</span></label>
+                    <input type="text" class="form-input" placeholder="请输入联系电话">
+                </div>
+                <div class="form-item">
+                    <label class="form-label">负责项目</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <label><input type="checkbox"> 国际本科</label>
+                        <label><input type="checkbox"> 初升高</label>
+                        <label><input type="checkbox"> 单招</label>
+                        <label><input type="checkbox"> 志愿</label>
+                        <label><input type="checkbox"> AI 1V1培训</label>
+                    </div>
+                </div>
+                <div class="form-item">
+                    <label class="form-label">备注</label>
+                    <textarea class="form-input" rows="2" placeholder="请输入备注信息"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary">确认添加</button>
+                <button class="btn" onclick="closeModal('addChannelModal')">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 切换tab激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.tab-item').classList.add('active');
+            
+            // 切换内容显示
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function selectAll(checkbox) {
+            const checkboxes = document.querySelectorAll('.lead-checkbox');
+            checkboxes.forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        function showBatchAssignModal() {
+            const checkedCount = document.querySelectorAll('.lead-checkbox:checked').length;
+            if (checkedCount === 0) {
+                alert('❌ 请先选择要分配的名单!');
+                return;
+            }
+            document.getElementById('selectedCount').textContent = checkedCount;
+            document.getElementById('batchAssignModal').classList.add('active');
+        }
+
+        function updateBatchAssignOptions() {
+            const type = document.getElementById('batchAssignType').value;
+            document.getElementById('batchConsultantOptions').style.display = 'none';
+            document.getElementById('batchSalesOptions').style.display = 'none';
+            
+            if (type === 'consultant') {
+                document.getElementById('batchConsultantOptions').style.display = 'block';
+            } else if (type === 'sales') {
+                document.getElementById('batchSalesOptions').style.display = 'block';
+            }
+        }
+
+        function updateBatchConsultants() {
+            const project = document.getElementById('batchProjectSelect').value;
+            const consultantSelect = document.getElementById('batchConsultantSelect');
+            
+            if (!project) {
+                consultantSelect.disabled = true;
+                consultantSelect.innerHTML = '<option>请先选择项目</option>';
+                return;
+            }
+            
+            consultantSelect.disabled = false;
+            consultantSelect.innerHTML = `
+                <option value="">请选择咨询师</option>
+                <option value="c1">李老师 (擅长: ${project})</option>
+                <option value="c2">王老师 (擅长: ${project})</option>
+                <option value="c3">赵老师 (擅长: ${project})</option>
+            `;
+        }
+
+        function confirmBatchAssign() {
+            const type = document.getElementById('batchAssignType').value;
+            
+            if (!type) {
+                alert('❌ 请选择分配类型!');
+                return;
+            }
+            
+            const count = document.getElementById('selectedCount').textContent;
+            alert(`✅ 成功分配 ${count} 条名单!`);
+            closeModal('batchAssignModal');
+            
+            // 取消所有选中
+            document.querySelectorAll('.lead-checkbox').forEach(cb => cb.checked = false);
+        }
+
+        function showSingleAssignModal(name, phone, project) {
+            document.getElementById('singleLeadName').textContent = name;
+            document.getElementById('singleLeadNameDisplay').textContent = name;
+            document.getElementById('singleLeadPhone').textContent = phone;
+            document.getElementById('singleLeadProject').innerHTML = `<span class="tag tag-primary">${project}</span>`;
+            document.getElementById('singleAssignModal').classList.add('active');
+        }
+
+        function updateSingleAssignOptions() {
+            const type = document.getElementById('singleAssignType').value;
+            document.getElementById('singleConsultantOptions').style.display = 'none';
+            document.getElementById('singleSalesOptions').style.display = 'none';
+            
+            if (type === 'consultant') {
+                document.getElementById('singleConsultantOptions').style.display = 'block';
+            } else if (type === 'sales') {
+                document.getElementById('singleSalesOptions').style.display = 'block';
+            }
+        }
+
+        function confirmSingleAssign() {
+            const type = document.getElementById('singleAssignType').value;
+            
+            if (!type) {
+                alert('❌ 请选择分配类型!');
+                return;
+            }
+            
+            const name = document.getElementById('singleLeadName').textContent;
+            alert(`✅ 成功分配名单: ${name}!`);
+            closeModal('singleAssignModal');
+        }
+
+        function showLeadDetail(name) {
+            document.getElementById('leadName').textContent = name;
+            document.getElementById('leadDetailModal').classList.add('active');
+        }
+
+        function showAddStaffModal() {
+            document.getElementById('addStaffModal').classList.add('active');
+        }
+
+        function showEditStaffModal(name) {
+            alert(`编辑人员: ${name}`);
+        }
+
+        function showStaffDetail(name) {
+            alert(`查看人员详情: ${name}`);
+        }
+
+        function showAddChannelModal() {
+            document.getElementById('addChannelModal').classList.add('active');
+        }
+
+        function showEditChannelModal(name) {
+            alert(`编辑渠道: ${name}`);
+        }
+
+        function quickAssignLead(name) {
+            alert(`快速分配名单: ${name}`);
+        }
+
+        function updateStaffRole() {
+            const role = event.target.value;
+            const projectField = document.getElementById('projectField');
+            projectField.style.display = (role === 'consultant') ? 'block' : 'none';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

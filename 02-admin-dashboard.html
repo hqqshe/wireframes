@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据看板 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <style>
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #606266;
+            font-size: 14px;
+        }
+        .tab-item:hover {
+            color: #409eff;
+        }
+        .tab-item.active {
+            color: #409eff;
+            border-bottom-color: #409eff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px 0;
+        }
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #dcdfe6;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .pagination button:hover:not(:disabled) {
+            color: #409eff;
+            border-color: #409eff;
+        }
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .pagination button.active {
+            background: #409eff;
+            color: white;
+            border-color: #409eff;
+        }
+        .pagination-info {
+            color: #606266;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <div class="menu-item active">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='03-admin-lead-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='04-admin-project-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='05-admin-role-permission.html'" style="cursor: pointer;">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='07-admin-dict-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='08-admin-dept-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <div>
+                <div class="page-title">📊 数据看板</div>
+                <div class="breadcrumb">首页 <span>/</span> 数据看板</div>
+            </div>
+            <div>
+                <button class="btn">
+                    <span>🔄</span> 刷新数据
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab标签 -->
+        <div class="content-card">
+            <div style="display: flex; gap: 5px; border-bottom: 2px solid #e4e7ed; padding-bottom: 0;">
+                <div class="tab-item active" onclick="switchTab('overview', this)">
+                    📊 数据概览
+                </div>
+                <div class="tab-item" onclick="switchTab('consultant', this)">
+                    📈 咨询师报表
+                </div>
+                <div class="tab-item" onclick="switchTab('sales', this)">
+                    📈 电销报表
+                </div>
+                <div class="tab-item" onclick="switchTab('channel', this)">
+                    📈 渠道报表
+                </div>
+                <div class="tab-item" onclick="switchTab('audit', this)">
+                    📈 审核报表
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据概览 Tab -->
+        <div id="overview-tab" class="tab-content active">
+        <!-- 统计卡片 -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 名单总数</div>
+                <div class="stat-value">12,580</div>
+                <div class="stat-trend up">↑ 较上月 +15.6%</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-label">⏳ 待分配名单</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-trend">今日新增 120 条</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">✅ 已分配名单</div>
+                <div class="stat-value">3,680</div>
+                <div class="stat-trend">分配率 74.6%</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-label">🎯 跟进中</div>
+                <div class="stat-value">2,450</div>
+                <div class="stat-trend">本周新增 380 条</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-label">💰 已成交</div>
+                <div class="stat-value">890</div>
+                <div class="stat-trend up">↑ 转化率 24.2%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🚫 无效名单</div>
+                <div class="stat-value">320</div>
+                <div class="stat-trend">占比 2.5%</div>
+            </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="content-card">
+            <div class="card-title">📈 名单增长趋势</div>
+            <div style="height: 300px; background: #f5f7fa; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                <div style="text-align: center; color: #909399;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                    <div>折线图: 显示最近30天名单增长趋势</div>
+                    <div style="font-size: 12px; margin-top: 5px;">横轴:日期 | 纵轴:名单数量</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- 项目分布 -->
+            <div class="content-card">
+                <div class="card-title">🎯 项目分布</div>
+                <div style="height: 300px; background: #f5f7fa; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                    <div style="text-align: center; color: #909399;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🥧</div>
+                        <div>饼图: 各项目名单占比</div>
+                        <div style="font-size: 12px; margin-top: 5px;">
+                            国际本科 35% | 初升高 28% | 单招 20% | 其他 17%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 部门分布 -->
+            <div class="content-card">
+                <div class="card-title">🏢 部门名单分布</div>
+                <div style="height: 300px; background: #f5f7fa; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                    <div style="text-align: center; color: #909399;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                        <div>柱状图: 各部门名单数量对比</div>
+                        <div style="font-size: 12px; margin-top: 5px;">
+                            营销一部 | 营销二部 | 渠道部
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日待办提醒 -->
+        <div class="content-card">
+            <div class="card-title">⏰ 今日待办提醒</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>提醒类型</th>
+                        <th>内容</th>
+                        <th>数量</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag tag-warning">待分配</span></td>
+                        <td>今日新增名单待分配</td>
+                        <td><strong>120</strong> 条</td>
+                        <td><button class="btn btn-primary" onclick="window.location.href='03-admin-lead-manage.html'">立即处理</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-danger">逾期</span></td>
+                        <td>逾期未跟进名单</td>
+                        <td><strong>85</strong> 条</td>
+                        <td><button class="btn btn-primary" onclick="window.location.href='03-admin-lead-manage.html'">查看详情</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-info">审核</span></td>
+                        <td>待审核名单</td>
+                        <td><strong>32</strong> 条</td>
+                        <td><button class="btn btn-primary" onclick="window.location.href='18-auditor-list.html'">前往审核</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <!-- 咨询师业绩 Tab -->
+        <div id="consultant-tab" class="tab-content">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: flex-end;">
+                <input type="text" class="form-input" placeholder="请输入姓名" style="width: 150px;">
+                <select class="form-select" style="width: 150px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                    <option>渠道部</option>
+                </select>
+                <select class="form-select" style="width: 120px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+                <button class="btn btn-primary">🔍 查询</button>
+                <button class="btn btn-success">📥 导出报表</button>
+            </div>
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-label">👥 咨询师总人数</div>
+                    <div class="stat-value">28</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">📋 分配名单总数</div>
+                    <div class="stat-value">3,580</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">✅ 跟进名单总数</div>
+                    <div class="stat-value">3,420</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">📊 平均跟进率</div>
+                    <div class="stat-value">95.5%</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">💰 成交总数</div>
+                    <div class="stat-value">1,280</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">📈 平均成交率</div>
+                    <div class="stat-value">35.8%</div>
+                </div>
+            </div>
+            <!-- 咨询师业绩表 -->
+            <div class="content-card">
+                <div class="card-title">📊 咨询师业绩明细</div>
+                <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #909399; font-size: 14px;">共 <strong>28</strong> 位咨询师</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>姓名</th>
+                            <th>部门</th>
+                            <th>项目</th>
+                            <th>分配名单</th>
+                            <th>跟进名单</th>
+                            <th>跟进率</th>
+                            <th>提交审核</th>
+                            <th>审核通过</th>
+                            <th>成交数</th>
+                            <th>成交率</th>
+                            <th>平均周期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #fff7e6;">
+                            <td><span style="font-size: 20px;">🥇</span></td>
+                            <td><strong>李老师</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td><strong>120</strong></td>
+                            <td><strong>118</strong></td>
+                            <td><span class="tag tag-success" style="font-weight: bold;">98.5%</span></td>
+                            <td>85</td>
+                            <td>82</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">56</strong></td>
+                            <td><span class="tag tag-success">46.7%</span></td>
+                            <td>12天</td>
+                        </tr>
+                        <tr style="background: #f0f9ff;">
+                            <td><span style="font-size: 20px;">🥈</span></td>
+                            <td><strong>王老师</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td><strong>150</strong></td>
+                            <td><strong>145</strong></td>
+                            <td><span class="tag tag-success">96.7%</span></td>
+                            <td>98</td>
+                            <td>95</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">68</strong></td>
+                            <td><span class="tag tag-success">45.3%</span></td>
+                            <td>10天</td>
+                        </tr>
+                        <tr style="background: #f4f4f5;">
+                            <td><span style="font-size: 20px;">🥉</span></td>
+                            <td><strong>赵老师</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td><strong>95</strong></td>
+                            <td><strong>92</strong></td>
+                            <td><span class="tag tag-success">96.8%</span></td>
+                            <td>65</td>
+                            <td>62</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">42</strong></td>
+                            <td><span class="tag tag-success">44.2%</span></td>
+                            <td>8天</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>孙老师</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-primary">志愿</span></td>
+                            <td><strong>88</strong></td>
+                            <td><strong>82</strong></td>
+                            <td><span class="tag tag-success">93.2%</span></td>
+                            <td>58</td>
+                            <td>55</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">38</strong></td>
+                            <td><span class="tag tag-success">43.2%</span></td>
+                            <td>11天</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button disabled>上一页</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>4</button>
+                    <button>5</button>
+                    <span class="pagination-info">共 28 条，每页 10 条</span>
+                    <button>下一页</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 电销报表 Tab -->
+        <div id="sales-tab" class="tab-content">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: flex-end;">
+                <input type="text" class="form-input" placeholder="请输入姓名" style="width: 150px;">
+                <select class="form-select" style="width: 150px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                    <option>渠道部</option>
+                </select>
+                <select class="form-select" style="width: 120px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+                <button class="btn btn-primary">🔍 查询</button>
+                <button class="btn btn-success">📥 导出报表</button>
+            </div>
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-label">📞 电销总人数</div>
+                    <div class="stat-value">15</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">📤 本月提交总数</div>
+                    <div class="stat-value">1,280</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">📊 平均提交率</div>
+                    <div class="stat-value">92%</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-title">📊 电销工作明细</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>部门</th>
+                            <th>分配数</th>
+                            <th>提交数</th>
+                            <th>提交率</th>
+                            <th>有效率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>张电销</strong></td>
+                            <td>营销一部</td>
+                            <td>320</td>
+                            <td>295</td>
+                            <td><span class="tag tag-success">92%</span></td>
+                            <td><span class="tag tag-success">95%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>王电销</strong></td>
+                            <td>营销二部</td>
+                            <td>280</td>
+                            <td>260</td>
+                            <td><span class="tag tag-success">93%</span></td>
+                            <td><span class="tag tag-success">94%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>李电销</strong></td>
+                            <td>营销一部</td>
+                            <td>250</td>
+                            <td>230</td>
+                            <td><span class="tag tag-success">92%</span></td>
+                            <td><span class="tag tag-success">93%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button disabled>上一页</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <span class="pagination-info">共 15 条，每页 10 条</span>
+                    <button>下一页</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 渠道报表 Tab -->
+        <div id="channel-tab" class="tab-content">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: flex-end;">
+                <input type="text" class="form-input" placeholder="请输入渠道名称" style="width: 150px;">
+                <select class="form-select" style="width: 150px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                    <option>渠道部</option>
+                </select>
+                <select class="form-select" style="width: 120px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+                <button class="btn btn-primary">🔍 查询</button>
+                <button class="btn btn-success">📥 导出报表</button>
+            </div>
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-label">🔗 渠道总数</div>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">📥 导入名单总数</div>
+                    <div class="stat-value">5,680</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">💰 成交总数</div>
+                    <div class="stat-value">850</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-title">📊 渠道效果明细</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>渠道名称</th>
+                            <th>部门</th>
+                            <th>负责项目</th>
+                            <th>导入数</th>
+                            <th>跟进数</th>
+                            <th>成交数</th>
+                            <th>转化率</th>
+                            <th>ROI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>渠道A</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td>1,250</td>
+                            <td>980</td>
+                            <td>180</td>
+                            <td><span class="tag tag-success">18.4%</span></td>
+                            <td><span class="tag tag-success">3.2</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>渠道B</strong></td>
+                            <td>渠道部</td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td>850</td>
+                            <td>680</td>
+                            <td>120</td>
+                            <td><span class="tag tag-success">17.6%</span></td>
+                            <td><span class="tag tag-success">2.8</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>渠道C</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-info">初升高</span></td>
+                            <td>650</td>
+                            <td>520</td>
+                            <td>95</td>
+                            <td><span class="tag tag-success">14.6%</span></td>
+                            <td><span class="tag tag-success">2.5</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button disabled>上一页</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <span class="pagination-info">共 12 条，每页 10 条</span>
+                    <button>下一页</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 审核报表 Tab -->
+        <div id="audit-tab" class="tab-content">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: flex-end;">
+                <select class="form-select" style="width: 150px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                    <option>渠道部</option>
+                </select>
+                <select class="form-select" style="width: 120px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+                <button class="btn btn-primary">🔍 查询</button>
+                <button class="btn btn-success">📥 导出报表</button>
+            </div>
+            <div class="stat-cards">
+                <div class="stat-card warning">
+                    <div class="stat-label">⏳ 待审核</div>
+                    <div class="stat-value">32</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">✅ 本月已审核</div>
+                    <div class="stat-value">520</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">📊 通过率</div>
+                    <div class="stat-value">92.5%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">⏱️ 平均审核时长</div>
+                    <div class="stat-value">2.3h</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-title">审核目的分布</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>提交目的</th>
+                            <th>提交数</th>
+                            <th>通过数</th>
+                            <th>驳回数</th>
+                            <th>通过率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>✅ 加微信</strong></td>
+                            <td>180</td>
+                            <td>175</td>
+                            <td>5</td>
+                            <td><span class="tag tag-success">97.2%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>🏫 到访</strong></td>
+                            <td>120</td>
+                            <td>110</td>
+                            <td>10</td>
+                            <td><span class="tag tag-success">91.7%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>💰 占位费</strong></td>
+                            <td>85</td>
+                            <td>75</td>
+                            <td>10</td>
+                            <td><span class="tag tag-warning">88.2%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>💵 学费</strong></td>
+                            <td>65</td>
+                            <td>60</td>
+                            <td>5</td>
+                            <td><span class="tag tag-success">92.3%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>📝 考试</strong></td>
+                            <td>45</td>
+                            <td>42</td>
+                            <td>3</td>
+                            <td><span class="tag tag-success">93.3%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>↩️ 退费</strong></td>
+                            <td>25</td>
+                            <td>20</td>
+                            <td>5</td>
+                            <td><span class="tag tag-warning">80.0%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回导航 -->
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+
+    <script>
+        function switchTab(tabName, element) {
+            // 隐藏所有Tab内容
+            const allTabs = document.querySelectorAll('.tab-content');
+            allTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有Tab标签的active状态
+            const allTabItems = document.querySelectorAll('.tab-item');
+            allTabItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 显示选中的Tab内容
+            const targetTab = document.getElementById(tabName + '-tab');
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            // 激活选中的Tab标签
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
+

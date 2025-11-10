@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字典管理 - 管理员</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item" onclick="window.location.href='02-admin-dashboard.html'" style="cursor: pointer;">
+            <span class="menu-icon">📊</span>
+            <span>数据看板</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='03-admin-lead-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">📋</span>
+            <span>名单管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='06-admin-user-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">👥</span>
+            <span>人员管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='04-admin-project-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🎯</span>
+            <span>项目管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='05-admin-role-permission.html'" style="cursor: pointer;">
+            <span class="menu-icon">🔐</span>
+            <span>角色权限</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📚</span>
+            <span>字典管理</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='08-admin-dept-manage.html'" style="cursor: pointer;">
+            <span class="menu-icon">🏢</span>
+            <span>部门管理</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📚 字典管理</div>
+                <div class="breadcrumb">首页 <span>/</span> 系统管理 <span>/</span> 字典管理</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button class="btn btn-primary">+ 新增字典</button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>字典名称</th>
+                        <th>字典编码</th>
+                        <th>字典项数量</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>📊 分数段</strong></td>
+                        <td><code>SCORE_RANGE</code></td>
+                        <td><span class="tag tag-primary">7项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🎓 年级</strong></td>
+                        <td><code>GRADE</code></td>
+                        <td><span class="tag tag-primary">4项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>📍 区域</strong></td>
+                        <td><code>AREA</code></td>
+                        <td><span class="tag tag-primary">38项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🏫 学校类型</strong></td>
+                        <td><code>SCHOOL_TYPE</code></td>
+                        <td><span class="tag tag-primary">5项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>📞 跟进方式</strong></td>
+                        <td><code>FOLLOW_TYPE</code></td>
+                        <td><span class="tag tag-primary">6项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🎯 跟进状态</strong></td>
+                        <td><code>FOLLOW_STATUS</code></td>
+                        <td><span class="tag tag-primary">8项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>🚫 无效原因</strong></td>
+                        <td><code>INVALID_REASON</code></td>
+                        <td><span class="tag tag-primary">10项</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">查看配置</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 字典详情示例 -->
+        <div class="content-card">
+            <div class="card-title">📋 字典配置示例 - 分数段</div>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button class="btn btn-primary">+ 新增项</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>排序</th>
+                        <th>字典标签</th>
+                        <th>字典值</th>
+                        <th>颜色标记</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>300分以下</td>
+                        <td><code>0-300</code></td>
+                        <td><span class="tag tag-danger">红色</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>300-350分</td>
+                        <td><code>300-350</code></td>
+                        <td><span class="tag tag-warning">橙色</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>350-400分</td>
+                        <td><code>350-400</code></td>
+                        <td><span class="tag tag-info">蓝色</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>400-450分</td>
+                        <td><code>400-450</code></td>
+                        <td><span class="tag tag-primary">青色</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>450-500分</td>
+                        <td><code>450-500</code></td>
+                        <td><span class="tag tag-success">绿色</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>500分以上</td>
+                        <td><code>500-999</code></td>
+                        <td><span class="tag tag-success" style="background: #67c23a;">深绿</span></td>
+                        <td><span class="tag tag-success">启用</span></td>
+                        <td>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">编辑</button>
+                            <button class="btn" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+

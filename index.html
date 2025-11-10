@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育培训CRM系统 - 线框图导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        .role-section {
+            margin-bottom: 40px;
+        }
+        .role-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .role-title::before {
+            content: "👤";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 0 10px;
+        }
+        .page-card {
+            background: #fafafa;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+            display: block;
+        }
+        .page-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        .page-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .page-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .page-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .legend-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>教育培训CRM系统 - 原型图</h1>
+        <p class="subtitle"> 共8个角色 | 30+核心页面</p>
+
+        <!-- 登录页面 -->
+        <div class="role-section">
+            <div class="role-title">🔐 公共页面</div>
+            <div class="page-grid">
+                <a href="01-login.html" class="page-card">
+                    <div class="page-icon">🔑</div>
+                    <div class="page-name">登录页面</div>
+                    <div class="page-desc">系统登录入口,支持账号密码登录</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 管理员 -->
+        <div class="role-section">
+            <div class="role-title">管理员(校长)</div>
+            <div class="page-grid">
+                <a href="02-admin-dashboard.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">数据看板</div>
+                    <div class="page-desc">总览统计数据、趋势图表</div>
+                </a>
+                <a href="03-admin-lead-manage.html" class="page-card">
+                    <div class="page-icon">📋</div>
+                    <div class="page-name">名单管理</div>
+                    <div class="page-desc">查看/新增/导入/分配/无效名单管理</div>
+                </a>
+                <a href="06-admin-user-manage.html" class="page-card">
+                    <div class="page-icon">👥</div>
+                    <div class="page-name">人员管理</div>
+                    <div class="page-desc">管理咨询师、电销、经理等人员</div>
+                </a>
+                <a href="04-admin-project-manage.html" class="page-card">
+                    <div class="page-icon">🎯</div>
+                    <div class="page-name">项目管理</div>
+                    <div class="page-desc">管理项目分类(1-3级联动)</div>
+                </a>
+                <a href="05-admin-role-permission.html" class="page-card">
+                    <div class="page-icon">🔐</div>
+                    <div class="page-name">角色权限</div>
+                    <div class="page-desc">配置8大权限模块,精细化权限控制</div>
+                </a>
+                <a href="07-admin-dict-manage.html" class="page-card">
+                    <div class="page-icon">📚</div>
+                    <div class="page-name">字典管理</div>
+                    <div class="page-desc">分数段、区域、跟进状态等配置</div>
+                </a>
+                <a href="08-admin-dept-manage.html" class="page-card">
+                    <div class="page-icon">🏢</div>
+                    <div class="page-name">部门管理</div>
+                    <div class="page-desc">管理部门信息和负责人</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 电销 -->
+        <div class="role-section">
+            <div class="role-title">电销角色</div>
+            <div class="page-grid">
+                <a href="09-sales-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">电销工作台</div>
+                    <div class="page-desc">待跟进/已跟进,直接在列表提交名单</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 咨询师 -->
+        <div class="role-section">
+            <div class="role-title">咨询师角色</div>
+            <div class="page-grid">
+                <a href="11-consultant-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">咨询师工作台</div>
+                    <div class="page-desc">我的名单/已审核/已转移,跟进/审核/转移</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 审核人员 -->
+        <div class="role-section">
+            <div class="role-title">审核人员</div>
+            <div class="page-grid">
+                <a href="18-auditor-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">审核工作台</div>
+                    <div class="page-desc">待审核/已通过/已驳回,审核操作</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 人事总监 -->
+        <div class="role-section">
+            <div class="role-title">人事总监</div>
+            <div class="page-grid">
+                <a href="20-hr-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">人事工作台</div>
+                    <div class="page-desc">名单统计/批量分配,隐私保护</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 部门经理 -->
+        <div class="role-section">
+            <div class="role-title">部门经理</div>
+            <div class="page-grid">
+                <a href="23-manager-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">部门经理工作台</div>
+                    <div class="page-desc">名单管理/分配/人员管理/渠道管理</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 部门人事 -->
+        <div class="role-section">
+            <div class="role-title">部门人事</div>
+            <div class="page-grid">
+                <a href="27-dept-hr-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">部门人事工作台</div>
+                    <div class="page-desc">本部门名单统计/分配,隐私保护</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 渠道 -->
+        <div class="role-section">
+            <div class="role-title">渠道角色</div>
+            <div class="page-grid">
+                <a href="29-channel-workspace.html" class="page-card">
+                    <div class="page-icon">🏠</div>
+                    <div class="page-name">渠道工作台</div>
+                    <div class="page-desc">我的名单/导入名单/邀请注册/提交审核</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

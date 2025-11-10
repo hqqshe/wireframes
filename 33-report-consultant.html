@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>咨询师业绩报表</title>
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="logo">🎓 教育培训CRM系统</div>
+        <div class="user-info">
+            <span>👋 您好,张校长</span>
+            <div class="user-avatar">张</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="menu-item">
+            <span class="menu-icon">📊</span>
+            <span>统计报表</span>
+        </div>
+        <div class="menu-item active">
+            <span class="menu-icon">📈</span>
+            <span>咨询师业绩</span>
+        </div>
+        <div class="menu-item">
+            <span class="menu-icon">📈</span>
+            <span>电销报表</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📈 咨询师业绩报表</div>
+                <div class="breadcrumb">首页 <span>/</span> 数据统计 <span>/</span> 咨询师业绩报表</div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <select class="form-select" style="width: 120px;">
+                    <option>全部部门</option>
+                    <option>营销一部</option>
+                    <option>营销二部</option>
+                </select>
+                <select class="form-select" style="width: 120px;">
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+                <button class="btn btn-primary">📥 导出报表</button>
+            </div>
+        </div>
+
+        <!-- TOP排行榜 -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px;">
+            <div class="content-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none;">
+                <div style="text-align: center;">
+                    <div style="font-size: 18px; opacity: 0.9; margin-bottom: 15px;">🏆 跟进率 TOP 1</div>
+                    <div style="font-size: 48px; margin-bottom: 10px;">👤</div>
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">李老师</div>
+                    <div style="font-size: 14px; opacity: 0.9;">营销一部 - 国际本科</div>
+                    <div style="font-size: 32px; font-weight: bold; margin-top: 15px;">98.5%</div>
+                </div>
+            </div>
+            <div class="content-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                <div style="text-align: center;">
+                    <div style="font-size: 18px; opacity: 0.9; margin-bottom: 15px;">🎯 成交数 TOP 1</div>
+                    <div style="font-size: 48px; margin-bottom: 10px;">👤</div>
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">王老师</div>
+                    <div style="font-size: 14px; opacity: 0.9;">营销二部 - 初升高</div>
+                    <div style="font-size: 32px; font-weight: bold; margin-top: 15px;">68单</div>
+                </div>
+            </div>
+            <div class="content-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+                <div style="text-align: center;">
+                    <div style="font-size: 18px; opacity: 0.9; margin-bottom: 15px;">💯 转化率 TOP 1</div>
+                    <div style="font-size: 48px; margin-bottom: 10px;">👤</div>
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">赵老师</div>
+                    <div style="font-size: 14px; opacity: 0.9;">营销一部 - 单招</div>
+                    <div style="font-size: 32px; font-weight: bold; margin-top: 15px;">32.8%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 咨询师业绩表 -->
+        <div class="content-card">
+            <div class="card-title">📊 咨询师业绩明细</div>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="text" class="form-input" placeholder="搜索咨询师姓名" style="width: 200px;">
+                    <button class="btn btn-primary">🔍 搜索</button>
+                </div>
+                <div class="toolbar-right">
+                    <span style="color: #909399; font-size: 14px;">共 <strong>28</strong> 位咨询师</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>姓名</th>
+                            <th>部门</th>
+                            <th>项目</th>
+                            <th>分配名单</th>
+                            <th>跟进名单</th>
+                            <th>跟进率</th>
+                            <th>提交审核</th>
+                            <th>审核通过</th>
+                            <th>成交数</th>
+                            <th>成交率</th>
+                            <th>平均周期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #fff7e6;">
+                            <td><span style="font-size: 20px;">🥇</span></td>
+                            <td><strong>李老师</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td><strong>120</strong></td>
+                            <td><strong>118</strong></td>
+                            <td><span class="tag tag-success" style="font-weight: bold;">98.5%</span></td>
+                            <td>85</td>
+                            <td>82</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">56</strong></td>
+                            <td><span class="tag tag-success">46.7%</span></td>
+                            <td>12天</td>
+                        </tr>
+                        <tr style="background: #f0f9ff;">
+                            <td><span style="font-size: 20px;">🥈</span></td>
+                            <td><strong>王老师</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td><strong>150</strong></td>
+                            <td><strong>145</strong></td>
+                            <td><span class="tag tag-success">96.7%</span></td>
+                            <td>98</td>
+                            <td>95</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">68</strong></td>
+                            <td><span class="tag tag-success">45.3%</span></td>
+                            <td>10天</td>
+                        </tr>
+                        <tr style="background: #f4f4f5;">
+                            <td><span style="font-size: 20px;">🥉</span></td>
+                            <td><strong>赵老师</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">单招</span></td>
+                            <td><strong>95</strong></td>
+                            <td><strong>92</strong></td>
+                            <td><span class="tag tag-success">96.8%</span></td>
+                            <td>65</td>
+                            <td>62</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">42</strong></td>
+                            <td><span class="tag tag-success">44.2%</span></td>
+                            <td>8天</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>孙老师</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-primary">志愿</span></td>
+                            <td><strong>88</strong></td>
+                            <td><strong>82</strong></td>
+                            <td><span class="tag tag-success">93.2%</span></td>
+                            <td>58</td>
+                            <td>55</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">38</strong></td>
+                            <td><span class="tag tag-success">43.2%</span></td>
+                            <td>11天</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>周老师</strong></td>
+                            <td>营销一部</td>
+                            <td><span class="tag tag-primary">国际本科</span></td>
+                            <td><strong>110</strong></td>
+                            <td><strong>98</strong></td>
+                            <td><span class="tag tag-warning">89.1%</span></td>
+                            <td>72</td>
+                            <td>68</td>
+                            <td><strong style="color: #67c23a; font-size: 16px;">45</strong></td>
+                            <td><span class="tag tag-success">40.9%</span></td>
+                            <td>14天</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>吴老师</strong></td>
+                            <td>营销二部</td>
+                            <td><span class="tag tag-primary">初升高</span></td>
+                            <td><strong>105</strong></td>
+                            <td><strong>88</strong></td>
+                            <td><span class="tag tag-warning">83.8%</span></td>
+                            <td>65</td>
+                            <td>60</td>
+                            <td><strong style="color: #e6a23c; font-size: 16px;">38</strong></td>
+                            <td><span class="tag tag-warning">36.2%</span></td>
+                            <td>15天</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <div class="page-item">首页</div>
+                <div class="page-item">上一页</div>
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item">下一页</div>
+                <div class="page-item">尾页</div>
+            </div>
+        </div>
+
+        <!-- 业绩对比图 -->
+        <div class="content-card">
+            <div class="card-title">📊 咨询师业绩对比</div>
+            <div style="height: 350px; background: #f5f7fa; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; color: #909399;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                    <div style="font-size: 16px; margin-bottom: 5px;">雷达图: 多维度业绩对比</div>
+                    <div style="font-size: 12px;">
+                        维度: 跟进率、成交数、转化率、响应速度、客户满意度
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-btn">← 返回导航</a>
+    </div>
+</body>
+</html>
+
